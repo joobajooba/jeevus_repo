@@ -11,10 +11,17 @@
         "source": "github",
         "repo": "Leonxlnx/taste-skill"
       }
+    },
+    "getlayers": {
+      "source": {
+        "source": "github",
+        "repo": "textura-agency/getlayers-plugin"
+      }
     }
   },
   "enabledPlugins": {
     "superpowers@superpowers-marketplace": true,
-    "taste-skill@taste-skill": true
+    "taste-skill@taste-skill": true,
+    "getlayers@getlayers": true
   }
 }
