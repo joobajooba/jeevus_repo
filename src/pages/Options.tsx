@@ -3,14 +3,14 @@ import Icon, { type IconName } from "@/components/Icon";
 /** The Options tiles. `href` is where each tile goes. */
 export const OPTIONS: { title: string; href: string; icon: IconName }[] = [
   { title: "Home Page", href: "#/home", icon: "home" },
+  { title: "Accounts", href: "#/accounts", icon: "user" },
+  { title: "Admin Analytics", href: "#/admin/dashboard", icon: "chart" },
+  { title: "Product Plan", href: "#/plan", icon: "mindmap" },
+  { title: "Product Information", href: "#/product", icon: "info" },
+  { title: "Contact Details", href: "#/contact", icon: "mail" },
   { title: "Packages", href: "#/packages", icon: "package" },
   { title: "Jeevus Tool", href: "#/tool", icon: "tool" },
   { title: "Discord Bot", href: "#/discord", icon: "bot" },
-  { title: "Product Information", href: "#/product", icon: "info" },
-  { title: "Contact Details", href: "#/contact", icon: "mail" },
-  { title: "Product Plan", href: "#/plan", icon: "mindmap" },
-  { title: "Accounts", href: "#/accounts", icon: "user" },
-  { title: "Admin Analytics", href: "#/admin/dashboard", icon: "chart" },
 ];
 
 export default function Options() {
