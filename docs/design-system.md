@@ -32,14 +32,34 @@ Light frosted glass panels with dark text, over a static pastel gradient.
 
 - **Corner radius is 4px everywhere** (`--radius`): cards, buttons, inputs,
   tooltips, bars. Only dots and status markers are round.
-- **`--pad` is the one spacing unit for layout**: `clamp(12px, 2vw, 32px)`,
-  about 2% of the screen width.
+- **`--pad` is the one spacing unit for layout**: `clamp(8px, 1vw, 20px)`,
+  1% of the screen width.
   - Every container's padding is `--pad` on all four sides. Top/bottom use the
     same width-based value as left/right, so the gap looks the same size both ways
     whatever the screen shape.
   - The gap between widgets (and around the shell) is also `--pad`.
   - Small fixed steps (`--space-1…4`) are only for spacing *inside* a component
     (icon to label, rows in a list).
+
+## No page scrolling
+
+- The page itself never scrolls on tablet and desktop. `.app__main` is `overflow: hidden`.
+- Widgets are sized in **percent of the main area**, declared in CSS
+  (`layout.css`, `.page--dashboard`): metrics strip 32% of the height, charts 68%;
+  bar chart 66% of the width, map 34%. Each track subtracts its share of the gap
+  (`calc(66% - var(--pad) / 2)`) so the totals stay at 100%.
+- Charts fill whatever box they get (`useSize` measures them), so they redraw for
+  any screen size.
+- Long content (tables) scrolls **inside its own panel** (`.table-wrap`), with the
+  header row pinned.
+- Phones (≤720 px) are the one exception: the main area scrolls and widgets take fixed heights.
+
+## Dates and numbers
+
+- Weeks are ISO week-year as **YYWW** (`formatIsoWeek`): week 42 of 2026 is `2642`.
+- Dates are short UK format **dd/mm/yyyy** (`formatShortDate`), or `N/A` when missing.
+- Deltas compare **this week vs the previous week**.
+- All formatting lives in `src/data/format.ts` (uses `Intl`, never hand-built strings).
 
 ## Tokens
 
@@ -60,13 +80,16 @@ hex, radii or shadows. Need a new value? Add a token first.
 
 - Shell: glass sidebar (icon nav) + column of glass topbar and a scrolling `main`.
   Below 720 px the sidebar becomes a bottom bar.
-- Sidebar order: Analytical Dashboard (chart icon), Data Tables (table icon),
-  Audience (people icon), Settings at the bottom.
+- Sidebar order: Analytical Dashboard (chart icon, `#/dashboard`), Data Tables
+  (table icon, `#/tables`), Users (people icon, `#/audience`), Settings at the bottom
+  (disabled until built). The URL hash picks the page, so links, back and refresh work.
 - Topbar: page title on the left, `Filters` button on the right (opens the filters sheet,
   shows a badge with the number of active filters).
-- Page content uses `.grid` (12 columns) with `.span-4/8/12`; spans collapse below 1100 px.
-- Analytical Dashboard: one `.stats` strip of 4 metrics with sparklines (`span-12`),
-  then the bar chart (`span-8`) with the geo map beside it (`span-4`).
+- Pages live in `src/pages/`. Each is a `.page` grid filling the main area.
+- Analytical Dashboard: `.stats` strip of 4 metrics with sparklines on top, then
+  sessions-per-week bar chart with the geo map beside it.
+- Data Tables and Users: one card with a `DataTable` filling it.
+- The Filters button shows only on pages it affects (Dashboard, Users).
 
 ## Components
 
@@ -79,6 +102,8 @@ hex, radii or shadows. Need a new value? Add a token first.
 | `.sheet` on `<dialog>` | Side panels (`FiltersPanel.tsx`): focus trap, Esc and backdrop click close it |
 | `.nav-item` | Sidebar links; active one has `aria-current="page"` |
 | `.tooltip` | Chart hover readout |
+| `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header, numbers right-aligned |
+| `.tier--none/basic/premium` | Membership tier labels |
 | `BarChart`, `GeoMap`, `Sparkline` | `src/components/charts/` (plain SVG, `d3-geo` for the map) |
 
 ## Charts

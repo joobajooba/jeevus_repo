@@ -5,7 +5,8 @@ import type { FeatureCollection, Geometry } from "geojson";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import { useSize } from "@/hooks/useSize";
-import { formatNumber, type CountryPoint } from "@/data/sample";
+import { formatNumber } from "@/data/format";
+import type { CountryPoint } from "@/data/sample";
 
 type Props = { name: string };
 const topo = world as unknown as Topology<{ countries: GeometryCollection<Props> }>;

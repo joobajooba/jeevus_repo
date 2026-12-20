@@ -61,7 +61,7 @@ export default function FiltersPanel({
         </div>
 
         <fieldset className="fieldset">
-          <legend>Date Range</legend>
+          <legend>Chart Range</legend>
           <div className="segmented">
             {RANGES.map((r) => (
               <label key={r}>
@@ -72,7 +72,7 @@ export default function FiltersPanel({
                   checked={draft.range === r}
                   onChange={() => setDraft((f) => ({ ...f, range: r }))}
                 />
-                <span>{r} Days</span>
+                <span>{r} Weeks</span>
               </label>
             ))}
           </div>

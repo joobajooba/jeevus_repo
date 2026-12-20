@@ -4,18 +4,21 @@
  * Replace getDashboardData() with an API call later; keep the return shape.
  */
 
-export const RANGES = [7, 14, 30] as const;
-export type RangeDays = (typeof RANGES)[number];
+import { formatNumber } from "./format";
+
+/** Bar chart range, in weeks. */
+export const RANGES = [4, 8, 12] as const;
+export type RangeWeeks = (typeof RANGES)[number];
 
 export const REGIONS = ["Americas", "Europe", "Asia Pacific", "Africa & Middle East"] as const;
 export type Region = (typeof REGIONS)[number];
 
 export interface Filters {
-  range: RangeDays;
+  range: RangeWeeks;
   regions: Region[];
 }
 
-export const DEFAULT_FILTERS: Filters = { range: 14, regions: [...REGIONS] };
+export const DEFAULT_FILTERS: Filters = { range: 8, regions: [...REGIONS] };
 
 /** Country names match the world-atlas TopoJSON `properties.name`. */
 const COUNTRIES: { name: string; region: Region; weight: number }[] = [
@@ -53,29 +56,35 @@ const COUNTRIES: { name: string; region: Region; weight: number }[] = [
 const TOTAL_WEIGHT = COUNTRIES.reduce((s, c) => s + c.weight, 0);
 
 /** Small seeded PRNG (mulberry32). */
-const rng = (seed: number) => () => {
+export const rng = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) | 0;
   let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
   t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 };
 
-/** A smooth-ish daily series of `n` points. */
+/** A smooth-ish series of `n` points. */
 const series = (seed: number, n: number, base: number, swing: number) => {
   const r = rng(seed);
   let v = base;
   return Array.from({ length: n }, () => (v = Math.max(base * 0.4, v + (r() - 0.45) * swing)));
 };
 
+const sum = (a: number[]) => a.reduce((s, v) => s + v, 0);
+const DAY = 86_400_000;
+
 export interface Kpi {
   label: string;
   value: string;
-  delta: number; // percent vs previous period
+  /** This week vs the previous week, as a fraction. */
+  delta: number;
+  /** Daily values over the last two weeks. */
   spark: number[];
 }
 
-export interface DayPoint {
-  date: Date;
+export interface WeekPoint {
+  /** Monday of the ISO week. */
+  start: Date;
   value: number;
 }
 
@@ -87,54 +96,47 @@ export interface CountryPoint {
 
 export interface DashboardData {
   kpis: Kpi[];
-  daily: DayPoint[];
+  weekly: WeekPoint[];
   countries: CountryPoint[];
 }
-
-const num = new Intl.NumberFormat("en-US");
-const pct = new Intl.NumberFormat("en-US", { style: "percent", maximumFractionDigits: 1 });
 
 export function getDashboardData({ range, regions }: Filters): DashboardData {
   const share =
     COUNTRIES.filter((c) => regions.includes(c.region)).reduce((s, c) => s + c.weight, 0) / TOTAL_WEIGHT;
 
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const daily = series(7, range, 12000, 2600).map((v, i) => ({
-    date: new Date(today.getTime() - (range - 1 - i) * 86_400_000),
+  const monday = new Date();
+  monday.setHours(0, 0, 0, 0);
+  monday.setTime(monday.getTime() - ((monday.getDay() + 6) % 7) * DAY);
+  const weekly = series(7, range, 80_000, 16_000).map((v, i) => ({
+    start: new Date(monday.getTime() - (range - 1 - i) * 7 * DAY),
     value: Math.round(v * share),
   }));
-  const sessions = daily.reduce((s, d) => s + d.value, 0);
-  const visitors = Math.round(sessions * 0.62);
-  const converting = Math.round(sessions * 0.031);
-  const minutes = 6 + (range % 5) * 0.4;
 
-  const sparks = [11, 23, 37, 41].map((seed) => series(seed, range, 50, 14));
-  const deltaOf = (s: number[]) => (s[s.length - 1] - s[0]) / s[0];
+  // KPIs: daily values for the last 14 days; this week vs previous week.
+  const metric = (seed: number, base: number) => {
+    const daily = series(seed, 14, base * share, base * share * 0.25);
+    const prev = sum(daily.slice(0, 7));
+    const cur = sum(daily.slice(7));
+    return { daily, cur, delta: (cur - prev) / prev };
+  };
+  const visitors = metric(11, 7000);
+  const sessions = metric(23, 11500);
+  const duration = metric(37, 400); // seconds per session
+  const converting = metric(41, 360);
+  const secs = Math.round(duration.cur / 7);
 
   return {
     kpis: [
-      { label: "Unique Visitors", value: num.format(visitors), delta: deltaOf(sparks[0]), spark: sparks[0] },
-      { label: "Total Sessions", value: num.format(sessions), delta: deltaOf(sparks[1]), spark: sparks[1] },
-      {
-        label: "Session Duration",
-        value: `${Math.floor(minutes)}m ${Math.round((minutes % 1) * 60)}s`,
-        delta: deltaOf(sparks[2]),
-        spark: sparks[2],
-      },
-      { label: "Converting Sessions", value: num.format(converting), delta: deltaOf(sparks[3]), spark: sparks[3] },
+      { label: "Unique Visitors", value: formatNumber(Math.round(visitors.cur)), delta: visitors.delta, spark: visitors.daily },
+      { label: "Total Sessions", value: formatNumber(Math.round(sessions.cur)), delta: sessions.delta, spark: sessions.daily },
+      { label: "Session Duration", value: `${Math.floor(secs / 60)}m ${secs % 60}s`, delta: duration.delta, spark: duration.daily },
+      { label: "Converting Sessions", value: formatNumber(Math.round(converting.cur)), delta: converting.delta, spark: converting.daily },
     ],
-    daily,
+    weekly,
     countries: COUNTRIES.filter((c) => regions.includes(c.region)).map((c) => ({
       name: c.name,
       region: c.region,
-      value: Math.round((sessions * c.weight) / TOTAL_WEIGHT),
+      value: Math.round((sum(weekly.map((w) => w.value)) * c.weight) / (TOTAL_WEIGHT * share)),
     })),
   };
 }
-
-export const formatNumber = (v: number) => num.format(v);
-export const formatPercent = (v: number) => pct.format(v);
-export const formatCompact = (v: number) =>
-  new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(v);
-export const formatDay = (d: Date) => new Intl.DateTimeFormat("en-US", { day: "numeric", month: "short" }).format(d);

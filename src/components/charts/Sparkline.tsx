@@ -19,8 +19,7 @@ export function smoothPath(pts: [number, number][]) {
 
 /** A small trend line for a stat. Decorative: the stat's number and delta carry the value. */
 export default function Sparkline({ data, trend }: { data: number[]; trend: "up" | "down" }) {
-  const [ref, { width }] = useSize<HTMLDivElement>();
-  const height = 56;
+  const [ref, { width, height }] = useSize<HTMLDivElement>();
   const min = Math.min(...data);
   const max = Math.max(...data);
   const pts = data.map((v, i): [number, number] => [
@@ -33,7 +32,7 @@ export default function Sparkline({ data, trend }: { data: number[]; trend: "up"
 
   return (
     <div ref={ref} className="stat__spark" aria-hidden="true">
-      {width > 0 && (
+      {width > 0 && height > 0 && (
         <svg width={width} height={height}>
           <defs>
             <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">

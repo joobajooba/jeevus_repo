@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useSize } from "@/hooks/useSize";
-import { formatCompact, formatDay, formatNumber, type DayPoint } from "@/data/sample";
+import { formatCompact, formatNumber } from "@/data/format";
+
+export interface BarPoint {
+  key: string;
+  /** Axis label, e.g. an ISO week "2642". */
+  label: string;
+  value: number;
+}
 
 const M = { top: 8, right: 0, bottom: 28, left: 44 };
 const R = 4; // rounded data-end
@@ -17,7 +24,7 @@ const barPath = (x: number, y: number, w: number, h: number) => {
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
 };
 
-export default function BarChart({ data, label }: { data: DayPoint[]; label: string }) {
+export default function BarChart({ data, label, unit }: { data: BarPoint[]; label: string; unit: string }) {
   const [ref, { width, height }] = useSize<HTMLDivElement>();
   const [active, setActive] = useState<number | null>(null);
 
@@ -34,7 +41,7 @@ export default function BarChart({ data, label }: { data: DayPoint[]; label: str
   return (
     <div ref={ref} className="chart">
       {width > 0 && (
-        <svg width={width} height={height} role="img" aria-label={`${label}, bar chart by day`}>
+        <svg width={width} height={height} role="img" aria-label={`${label}, bar chart by ${unit.toLowerCase()}`}>
           {ticks.map((t) => (
             <g key={t}>
               <line className="chart__grid" x1={M.left} x2={width} y1={y(t)} y2={y(t)} />
@@ -46,7 +53,7 @@ export default function BarChart({ data, label }: { data: DayPoint[]; label: str
           {data.map((d, i) => {
             const x = M.left + i * band;
             return (
-              <g key={d.date.toISOString()}>
+              <g key={d.key}>
                 <rect
                   className="chart__hit"
                   x={x}
@@ -54,7 +61,7 @@ export default function BarChart({ data, label }: { data: DayPoint[]; label: str
                   width={band}
                   height={h}
                   tabIndex={0}
-                  aria-label={`${formatDay(d.date)}: ${formatNumber(d.value)} ${label.toLowerCase()}`}
+                  aria-label={`${unit} ${d.label}: ${formatNumber(d.value)} ${label.toLowerCase()}`}
                   onPointerEnter={() => setActive(i)}
                   onPointerLeave={() => setActive(null)}
                   onFocus={() => setActive(i)}
@@ -63,7 +70,7 @@ export default function BarChart({ data, label }: { data: DayPoint[]; label: str
                 <path className="chart__bar" d={barPath(x + (band - barW) / 2, y(d.value), barW, y(0) - y(d.value))} pointerEvents="none" />
                 {i % labelEvery === 0 && (
                   <text className="chart__axis" x={x + band / 2} y={height - 8} textAnchor="middle">
-                    {formatDay(d.date)}
+                    {d.label}
                   </text>
                 )}
               </g>
@@ -74,21 +81,23 @@ export default function BarChart({ data, label }: { data: DayPoint[]; label: str
       {hovered && active !== null && (
         <div className="tooltip" style={{ left: M.left + (active + 0.5) * band, top: y(hovered.value) }}>
           <strong>{formatNumber(hovered.value)}</strong>
-          {formatDay(hovered.date)}
+          {unit} {hovered.label}
         </div>
       )}
       <table className="sr-only">
-        <caption>{label} by day</caption>
+        <caption>
+          {label} by {unit.toLowerCase()}
+        </caption>
         <thead>
           <tr>
-            <th scope="col">Day</th>
+            <th scope="col">{unit}</th>
             <th scope="col">{label}</th>
           </tr>
         </thead>
         <tbody>
           {data.map((d) => (
-            <tr key={d.date.toISOString()}>
-              <td>{formatDay(d.date)}</td>
+            <tr key={d.key}>
+              <td>{d.label}</td>
               <td>{formatNumber(d.value)}</td>
             </tr>
           ))}

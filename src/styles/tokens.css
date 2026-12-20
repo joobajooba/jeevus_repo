@@ -47,10 +47,11 @@
   /* Radius: one value for every box and control */
   --radius: 4px;
 
-  /* Space. --pad is ~2% of the screen width, used for container padding on
+  /* Space. --pad is 1% of the screen width, used for container padding on
      all four sides and for the gaps between widgets, so spacing is the same
-     size horizontally and vertically. */
-  --pad: clamp(12px, 2vw, 32px);
+     size horizontally and vertically. Clamped so it stays usable on very
+     small or very large screens. */
+  --pad: clamp(8px, 1vw, 20px);
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;

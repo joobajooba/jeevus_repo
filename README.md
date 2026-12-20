@@ -19,7 +19,8 @@ The site opens at http://localhost:5173. Edits reload instantly. Stop it with `C
 
 | Path | What's there |
 | --- | --- |
-| `src/App.tsx` | App shell and the Analytical Dashboard page |
+| `src/App.tsx` | App shell, sidebar and page switching |
+| `src/pages/` | Dashboard, Data Tables and Users pages |
 | `src/components/` | React components (charts in `charts/`) |
 | `src/data/` | Sample data (replace with real data later) |
 | `src/styles/` | Design tokens, glass components and layout CSS |
