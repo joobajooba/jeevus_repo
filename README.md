@@ -10,3 +10,4 @@ The Claude Code plugins our team uses, and why.
 | **Obsidian** | Connects Claude Code to an Obsidian vault of Markdown notes. | Lets Claude read and write our notes, docs and plans, so project knowledge stays in one place. |
 | **Claude-Mem** | Persistent memory that captures and compresses what happens in each session. | Claude remembers past decisions and context between sessions, so we spend less time re-explaining. |
 | **Code Review** | Anthropic's official plugin that reviews a diff or pull request for bugs. | Catches correctness issues before merge and gives every PR a consistent first review. |
+| **Superpowers** | A skills library and workflow by obra that guides Claude through brainstorming, planning, TDD and debugging. | Claude plans before coding and follows proven practices, so work is more structured and reliable. Enabled for this repo in `.claude/settings.json`. |
