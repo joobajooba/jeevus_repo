@@ -1,32 +1,25 @@
 # jeevus_repo
 
+## Run the Webpage
+
+You need [Node.js](https://nodejs.org) 20 or newer and [Git](https://git-scm.com).
+Paste this into Mac Terminal or Windows Command Prompt:
+
+```sh
+git clone https://github.com/joobajooba/jeevus_repo.git && cd jeevus_repo && npm install && npm run dev
+```
+
+Then open http://localhost:5173. Stop the site with `Ctrl+C`.
+
+To get the latest version later, run this inside the `jeevus_repo` folder:
+
+```sh
+git checkout main && git pull && npm install && npm run dev
+```
+
+In Windows PowerShell 5, replace each `&&` with `;`.
+
 A data and analytics frontend with a light glass design over a pastel gradient.
-
-## Run it locally
-
-You need [Node.js](https://nodejs.org) 20 or newer (the LTS installer is fine) and
-[Git](https://git-scm.com). Check with `node -v`.
-
-**First time** (Mac Terminal, Windows Command Prompt or PowerShell, same commands):
-
-```sh
-git clone https://github.com/joobajooba/jeevus_repo.git
-cd jeevus_repo
-npm install
-npm run dev
-```
-
-**After that**, to get the latest version and start the site:
-
-```sh
-cd jeevus_repo
-git checkout main
-git pull
-npm install
-npm run dev
-```
-
-Open http://localhost:5173 in your browser. Edits reload instantly. Stop the site with `Ctrl+C`.
 
 ## Project layout
 
