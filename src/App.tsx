@@ -1,46 +1,59 @@
 import { useEffect, useState } from "react";
-import Icon, { type IconName } from "@/components/Icon";
-import FiltersPanel from "@/components/FiltersPanel";
-import Dashboard from "@/pages/Dashboard";
-import DataTables from "@/pages/DataTables";
-import Audience from "@/pages/Audience";
-import Plan, { PlanActions, type PlanSheet } from "@/pages/Plan";
-import { DEFAULT_FILTERS, REGIONS, type Filters } from "@/data/sample";
+import Icon from "@/components/Icon";
+import Admin, { ADMIN_PAGES, type AdminPageId } from "@/pages/Admin";
+import Home from "@/pages/Home";
+import Options, { OPTIONS } from "@/pages/Options";
+import Placeholder from "@/pages/Placeholder";
 
-type PageId = "dashboard" | "tables" | "audience" | "plan";
+/*
+ * Routes live in the URL hash, so links, back/forward and refresh work:
+ *   #/            Home (the default)
+ *   #/options     Options tiles
+ *   #/<option>    Option pages (placeholders for now)
+ *   #/admin/<id>  Admin Analytics (dashboard, tables, audience, plan)
+ */
+type Route =
+  | { kind: "home" }
+  | { kind: "options" }
+  | { kind: "placeholder"; title: string }
+  | { kind: "admin"; page: AdminPageId };
 
-/** Sidebar pages. The URL hash (#/tables) picks the page, so links, back and refresh work. */
-const PAGES: { id: PageId; title: string; icon: IconName; filters: boolean }[] = [
-  { id: "dashboard", title: "Analytical Dashboard", icon: "chart", filters: true },
-  { id: "tables", title: "Product Sales", icon: "table", filters: false },
-  { id: "audience", title: "Users", icon: "users", filters: true },
-  { id: "plan", title: "Product Plan", icon: "mindmap", filters: false },
+const LEGACY_ADMIN = new Set<string>(ADMIN_PAGES.map((p) => p.id));
+
+function parseRoute(): Route {
+  const parts = window.location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+  const [first = "home", second] = parts;
+  if (first === "home") return { kind: "home" };
+  if (first === "options") return { kind: "options" };
+  if (first === "admin") {
+    const page = ADMIN_PAGES.find((p) => p.id === second)?.id ?? "dashboard";
+    return { kind: "admin", page };
+  }
+  if (LEGACY_ADMIN.has(first)) return { kind: "admin", page: first as AdminPageId }; // old links
+  const option = OPTIONS.find((o) => o.href === `#/${first}`);
+  if (option) return { kind: "placeholder", title: option.title };
+  return { kind: "home" };
+}
+
+const NAV = [
+  { label: "Home", href: "#/home", match: (r: Route) => r.kind === "home" },
+  { label: "Options", href: "#/options", match: (r: Route) => r.kind !== "home" },
 ];
 
-const pageFromHash = (): PageId => {
-  const id = window.location.hash.replace(/^#\/?/, "");
-  return PAGES.some((p) => p.id === id) ? (id as PageId) : "dashboard";
-};
-
 export default function App() {
-  const [pageId, setPageId] = useState<PageId>(pageFromHash);
-  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-  const [planSheet, setPlanSheet] = useState<PlanSheet>(null);
+  const [route, setRoute] = useState<Route>(parseRoute);
 
   useEffect(() => {
-    const onHash = () => setPageId(pageFromHash());
+    const onHash = () => setRoute(parseRoute());
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  const page = PAGES.find((p) => p.id === pageId)!;
   useEffect(() => {
-    document.title = `${page.title} · Jeevus`;
-  }, [page.title]);
-
-  const activeFilters =
-    (filters.range !== DEFAULT_FILTERS.range ? 1 : 0) + (filters.regions.length !== REGIONS.length ? 1 : 0);
+    if (route.kind === "home") document.title = "Jeevus";
+    if (route.kind === "options") document.title = "Options · Jeevus";
+    if (route.kind === "placeholder") document.title = `${route.title} · Jeevus`;
+  }, [route]);
 
   return (
     <div className="app">
@@ -48,61 +61,28 @@ export default function App() {
         Skip to Content
       </a>
 
-      <div className="app__shell">
-        <header className="topbar glass">
-          <h1 className="topbar__title">{page.title}</h1>
-          <div className="topbar__actions">
-            {page.filters && (
-              <button
-                className="btn"
-                type="button"
-                aria-haspopup="dialog"
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen(true)}
-              >
-                <Icon name="filter" size={18} />
-                Filters
-                {activeFilters > 0 && (
-                  <span className="badge" aria-label={`${activeFilters} active`}>
-                    {activeFilters}
-                  </span>
-                )}
-              </button>
-            )}
-            {pageId === "plan" && <PlanActions sheet={planSheet} setSheet={setPlanSheet} />}
-          </div>
-        </header>
-
-        <nav className="sidebar glass" aria-label="Main">
-          <ul className="sidebar__nav">
-            {PAGES.map((p) => (
-              <li key={p.id}>
-                <a
-                  className="nav-item"
-                  href={`#/${p.id}`}
-                  aria-label={p.title}
-                  title={p.title}
-                  aria-current={p.id === pageId ? "page" : undefined}
-                >
-                  <Icon name={p.icon} />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <button className="nav-item sidebar__end" type="button" aria-label="Settings (coming soon)" title="Settings (coming soon)" disabled>
-            <Icon name="settings" />
-          </button>
+      <header className="navbar glass">
+        <a className="navbar__brand" href="#/home" translate="no">
+          Jeevus
+        </a>
+        <nav className="navbar__links" aria-label="Site">
+          {NAV.map((n) => (
+            <a key={n.label} className="navbar__link" href={n.href} aria-current={n.match(route) ? "page" : undefined}>
+              {n.label}
+            </a>
+          ))}
         </nav>
+        <button className="navbar__avatar" type="button" aria-label="Account" title="Account">
+          <Icon name="user" size={20} />
+        </button>
+      </header>
 
-        <main id="main" className="app__main" tabIndex={-1}>
-          {pageId === "dashboard" && <Dashboard filters={filters} />}
-          {pageId === "tables" && <DataTables />}
-          {pageId === "audience" && <Audience filters={filters} />}
-          {pageId === "plan" && <Plan />}
-        </main>
+      <div className="app__body">
+        {route.kind === "home" && <Home />}
+        {route.kind === "options" && <Options />}
+        {route.kind === "placeholder" && <Placeholder title={route.title} />}
+        {route.kind === "admin" && <Admin pageId={route.page} />}
       </div>
-
-      <FiltersPanel open={filtersOpen} value={filters} onApply={setFilters} onClose={() => setFiltersOpen(false)} />
     </div>
   );
 }

@@ -1,32 +1,33 @@
+import { useState } from "react";
 import MindMap from "@/components/MindMap";
 import Sheet from "@/components/Sheet";
 import { PLAN } from "@/data/plan";
 
-export type PlanSheet = "limits" | "questions" | null;
+type PlanSheet = "limits" | "questions" | null;
 
 export default function Plan() {
-  return (
-    <div className="page">
-      <section className="glass card" aria-label={PLAN.title}>
-        <MindMap root={PLAN.map} />
-      </section>
-    </div>
-  );
-}
-
-/** Top-bar buttons for the Plan page: each opens its notes in a side window. */
-export function PlanActions({ sheet, setSheet }: { sheet: PlanSheet; setSheet: (s: PlanSheet) => void }) {
+  const [sheet, setSheet] = useState<PlanSheet>(null);
   const limits = PLAN.notes.find((n) => /legal/i.test(n.title));
-  return (
+
+  // Highlighted (pastel red) note buttons, beside Expand / Collapse.
+  const actions = (
     <>
       {limits && (
-        <button className="btn" type="button" aria-haspopup="dialog" onClick={() => setSheet("limits")}>
+        <button className="btn btn--alert" type="button" aria-haspopup="dialog" onClick={() => setSheet("limits")}>
           {limits.title}
         </button>
       )}
-      <button className="btn" type="button" aria-haspopup="dialog" onClick={() => setSheet("questions")}>
+      <button className="btn btn--alert" type="button" aria-haspopup="dialog" onClick={() => setSheet("questions")}>
         Open Questions
       </button>
+    </>
+  );
+
+  return (
+    <div className="page">
+      <section className="glass card" aria-label={PLAN.title}>
+        <MindMap root={PLAN.map} actions={actions} />
+      </section>
 
       {limits && (
         <Sheet open={sheet === "limits"} title={limits.title} onClose={() => setSheet(null)}>
@@ -42,6 +43,6 @@ export function PlanActions({ sheet, setSheet }: { sheet: PlanSheet; setSheet: (
           ))}
         </ul>
       </Sheet>
-    </>
+    </div>
   );
 }

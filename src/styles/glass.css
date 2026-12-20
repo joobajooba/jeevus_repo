@@ -187,6 +187,16 @@
   background: var(--accent-hover);
 }
 
+.btn--alert {
+  background: var(--alert-soft);
+  border-color: var(--alert-border);
+  color: var(--text-1);
+}
+
+.btn--alert:hover {
+  background: var(--alert-soft-hover);
+}
+
 .btn--icon {
   width: var(--control-h);
   padding: 0;
@@ -560,6 +570,7 @@
 /* ── Mind map (SVG: centre subject, branches left and right) ───── */
 .mm__toolbar {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -660,4 +671,114 @@
 .stack {
   display: inline-flex;
   flex-direction: column;
+}
+
+/* ── Site navbar ─────────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: var(--nav-h);
+  padding: 0 var(--pad);
+}
+
+.navbar__brand {
+  margin-right: auto;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.navbar__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-2);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.navbar__link:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-1);
+}
+
+.navbar__link[aria-current="page"] {
+  background: var(--glass-bg-strong);
+  color: var(--accent);
+}
+
+/* Account picture: a rounded square (an icon until accounts exist). */
+.navbar__avatar {
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* ── Plain page panel (Home, Options, placeholders) ──────────────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad);
+  height: 100%;
+  padding: var(--pad);
+  overflow: auto;
+  outline: none;
+}
+
+.panel--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ── Options tiles: rounded squares ──────────────────────────────── */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: var(--pad);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  aspect-ratio: 1;
+  padding: var(--space-4);
+  color: var(--text-1);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.tile svg {
+  color: var(--accent);
+}
+
+.tile:hover {
+  background: var(--glass-bg-hover);
+}
+
+.tile:active {
+  transform: scale(0.98);
 }

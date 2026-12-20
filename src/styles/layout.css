@@ -8,8 +8,13 @@
 .app {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-rows: var(--nav-h) minmax(0, 1fr);
+  gap: var(--pad);
   height: 100dvh;
   overflow: hidden;
+  padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
+    max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
   background:
     radial-gradient(120% 90% at 0% 100%, var(--bg-cream) 0%, transparent 55%),
     radial-gradient(80% 80% at 30% 0%, var(--bg-peach) 0%, transparent 70%),
@@ -38,8 +43,10 @@
   grid-template-rows: var(--header-h) minmax(0, 1fr);
   gap: var(--pad);
   height: 100%;
-  padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
-    max(var(--pad), env(safe-area-inset-bottom)) max(var(--pad), env(safe-area-inset-left));
+}
+
+.app__body {
+  min-height: 0;
 }
 
 /* ── Sidebar ─────────────────────────────────────────────────────── */

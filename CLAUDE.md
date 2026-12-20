@@ -11,8 +11,8 @@ all values come from `src/styles/tokens.css`. No page scrolling: widgets are siz
 
 ## Map
 
-- `src/App.tsx`: app shell, sidebar and hash routing
-- `src/pages/`: `Dashboard`, `DataTables`, `Audience` (users), `Plan` (mind map)
+- `src/App.tsx`: site navbar and hash routing (`#/home`, `#/options`, `#/admin/<page>`)
+- `src/pages/`: `Home`, `Options`, `Placeholder`; `Admin` (sidebar shell) with `Dashboard`, `DataTables`, `Audience` (users), `Plan` (mind map)
 - `src/components/`: React components (`Icon`, `Sheet`, `FiltersPanel`, `DataTable`, `MindMap`)
 - `src/components/charts/`: `BarChart`, `GeoMap`, `Sparkline` (plain SVG)
 - `src/data/`: seeded sample data (`sample`, `users`, `purchases` built from users) and `format.ts` (numbers, dd/mm/yyyy dates, YYWW weeks)

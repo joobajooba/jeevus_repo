@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useMemo, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import type { MindNode } from "@/data/plan";
 import { useSize } from "@/hooks/useSize";
 
@@ -37,7 +37,7 @@ const allIds = (n: MindNode): string[] => [n.id, ...n.children.flatMap(allIds)];
  * fanning out to the left and right. Starts on the main branches only;
  * click (or Enter / Space on) a node to open or close it.
  */
-export default function MindMap({ root }: { root: MindNode }) {
+export default function MindMap({ root, actions }: { root: MindNode; actions?: ReactNode }) {
   const [open, setOpen] = useState<Set<string>>(() => new Set([root.id]));
   const toggle = (id: string) =>
     setOpen((s) => {
@@ -75,6 +75,7 @@ export default function MindMap({ root }: { root: MindNode }) {
         <button className="btn" type="button" onClick={() => setOpen(new Set([root.id]))}>
           Collapse to Branches
         </button>
+        {actions}
       </div>
       <div className="mm" tabIndex={-1} ref={boxRef}>
         <svg className="mm__svg" width={vbW * scale} height={vbH * scale} viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`} aria-label={`${root.label} mind map`}>

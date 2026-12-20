@@ -36,6 +36,11 @@
   --cat-10: #9a6b3f;
   --cat-11: #5b6b82;
 
+  /* Highlight for notes the user must not miss (pastel red) */
+  --alert-soft: #f8d3d0;
+  --alert-soft-hover: #f3bfbb;
+  --alert-border: #eba29c;
+
   /* Status text (dark enough for text on light glass) */
   --positive: #0b7a20;
   --negative: #c42e2f;
@@ -84,6 +89,7 @@
   /* Layout */
   --sidebar-w: 64px;
   --header-h: 64px;
+  --nav-h: 56px;
   --control-h: 40px;
 
   /* Motion */

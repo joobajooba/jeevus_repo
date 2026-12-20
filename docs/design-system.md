@@ -69,6 +69,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 | Group | Tokens |
 | --- | --- |
 | Background | `--bg-cream`, `--bg-peach`, `--bg-mauve`, `--bg-sky` |
+| Alert | `--alert-soft`, `--alert-soft-hover`, `--alert-border` (pastel red `.btn--alert` for must-read notes) |
 | Accent / status | `--accent`, `--accent-hover`, `--accent-soft`, `--on-accent`, `--positive`, `--negative` |
 | Categories | `--cat-1…11` (mind map branches; always beside a text label) |
 | Data | `--data-1` (single series), `--data-seq-low` → `--data-seq-high` (sequential ramp), `--data-none` |
@@ -79,7 +80,12 @@ hex, radii or shadows. Need a new value? Add a token first.
 
 ## Layout
 
-- Shell: a glass title bar across the **full width** at the top (`--header-h`, 64px,
+- Site navbar (`--nav-h`, 56px) across the very top of every page: "Jeevus" on the
+  left, Home and Options links on the right, then the account square (`.navbar__avatar`).
+- Routes (URL hash): `#/home` blank landing page (the default), `#/options` tiles
+  (`.tiles` > `.tile`, square glass links), `#/packages`, `#/tool`, `#/product`,
+  `#/contact` placeholders, `#/admin/<page>` Admin Analytics.
+- Admin Analytics shell: a glass title bar across the **full width** at the top (`--header-h`, 64px,
   the same height on every page), with the sidebar and the page below it.
   Below 720 px the sidebar becomes a bottom bar.
 - Page actions (Filters, plan notes) go on the right of the title bar. Extra text
@@ -94,7 +100,8 @@ hex, radii or shadows. Need a new value? Add a token first.
   sessions-per-week bar chart with the geo map beside it.
 - Product Sales and Users: one card with a `DataTable` filling it, no card title or subtitle.
 - Product Plan: the mind map fills the page; "Limitations for legal reasons" and
-  "Open Questions" are title-bar buttons that open side windows.
+  "Open Questions" sit beside Expand All / Collapse with a pastel red fill
+  (`.btn--alert`) and open side windows.
 - The Filters button shows only on pages it affects (Dashboard, Users).
 
 ## Components
