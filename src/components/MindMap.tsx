@@ -1,6 +1,7 @@
 import { useMemo, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import type { MindNode } from "@/data/plan";
 import { useSize } from "@/hooks/useSize";
+import DiagramFrame from "@/components/DiagramFrame";
 
 const ROW = 40; // vertical space per visible leaf
 const NODE_H = 30;
@@ -67,16 +68,19 @@ export default function MindMap({ root, actions }: { root: MindNode; actions?: R
   const scale = box.width ? Math.max(0.6, Math.min(1, box.width / vbW, box.height / vbH)) : 1;
 
   return (
-    <>
-      <div className="mm__toolbar">
-        <button className="btn" type="button" onClick={() => setOpen(new Set(allIds(root)))}>
-          Expand All
-        </button>
-        <button className="btn" type="button" onClick={() => setOpen(new Set([root.id]))}>
-          Collapse to Branches
-        </button>
-        {actions}
-      </div>
+    <DiagramFrame
+      tools={
+        <>
+          <button className="btn" type="button" onClick={() => setOpen(new Set(allIds(root)))}>
+            Expand All
+          </button>
+          <button className="btn" type="button" onClick={() => setOpen(new Set([root.id]))}>
+            Collapse to Branches
+          </button>
+          {actions}
+        </>
+      }
+    >
       <div className="mm" tabIndex={-1} ref={boxRef}>
         <svg className="mm__svg" width={vbW * scale} height={vbH * scale} viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`} aria-label={`${root.label} mind map`}>
           <g aria-hidden="true">
@@ -141,7 +145,7 @@ export default function MindMap({ root, actions }: { root: MindNode; actions?: R
           })}
         </svg>
       </div>
-    </>
+    </DiagramFrame>
   );
 }
 
