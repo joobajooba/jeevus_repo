@@ -6,7 +6,6 @@ import type { GeometryCollection, Topology } from "topojson-specification";
 import world from "world-atlas/countries-110m.json";
 import { useSize } from "@/hooks/useSize";
 import { formatNumber } from "@/data/format";
-import type { CountryPoint } from "@/data/sample";
 
 type Props = { name: string };
 const topo = world as unknown as Topology<{ countries: GeometryCollection<Props> }>;
@@ -14,7 +13,7 @@ const countries = feature(topo, topo.objects.countries) as FeatureCollection<Geo
 countries.features = countries.features.filter((f) => f.properties.name !== "Antarctica");
 
 /** Choropleth: one-hue sequential blue; countries with no data are a dotted texture. */
-export default function GeoMap({ data, label }: { data: CountryPoint[]; label: string }) {
+export default function GeoMap({ data, label }: { data: { name: string; value: number }[]; label: string }) {
   const [ref, { width, height }] = useSize<HTMLDivElement>();
   const [hover, setHover] = useState<{ name: string; value: number; x: number; y: number } | null>(null);
 

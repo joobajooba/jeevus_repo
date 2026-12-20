@@ -398,6 +398,80 @@
   stroke-width: 1;
 }
 
+/* Series legend: swatch + name, beside the chart title. */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--text-1);
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.swatch--line {
+  height: 0;
+  border-top: 2px dashed var(--text-1);
+  border-radius: 0;
+  width: 16px;
+}
+
+.tooltip__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.chart__threshold line {
+  stroke: var(--text-1);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.chart__threshold text {
+  fill: var(--text-1);
+  font-size: 11px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--glass-bg-solid);
+  stroke-width: 3px;
+}
+
+/* Sales per region: one row per region under the map. */
+.region-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-xs);
+}
+
+.region-totals li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.region-totals strong {
+  font-variant-numeric: tabular-nums;
+}
+
 .legend-ramp {
   display: flex;
   align-items: center;
