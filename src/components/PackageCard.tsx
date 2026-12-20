@@ -3,6 +3,7 @@ import { HoloCard } from "@/lib/holo-card/engine";
 import { composeCard, prepareFonts, type CardSheets, type SheetSide } from "@/lib/holo-card/compose";
 import { shapeOf, type HoloSettings, type HoloText } from "@/data/holo-card-presets";
 import { drawPackageBack, type PackageFeature } from "@/lib/package-card/back";
+import { printPrice } from "@/lib/package-card/front";
 
 /** compose.ts reuses its canvases between calls; two cards on a page need their own copies. */
 const copy = (c: HTMLCanvasElement) => {
@@ -16,18 +17,23 @@ const copySide = (s: SheetSide): SheetSide => ({ albedo: copy(s.albedo), maps: c
 
 /**
  * A holographic package card (WebGL2): tilts toward the cursor, turns over on a
- * horizontal drag or the "Show Contents" button. Front: name and price.
+ * horizontal drag or the "Flip Card" button. Front: name and big price.
  * Back: the package contents.
  */
 export default function PackageCard({
   settings,
   text,
   price,
+  per,
   features,
 }: {
   settings: HoloSettings;
+  /** Card text; `number` is left empty (the price takes its place). */
   text: HoloText;
+  /** Big price on the front, e.g. "£50.00". */
   price: string;
+  /** Small label after it, e.g. "per month". */
+  per: string;
   features: PackageFeature[];
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -57,10 +63,10 @@ export default function PackageCard({
       const shape = shapeOf(settings.template, settings.radius, settings.thickness);
       const { front } = composeCard({ settings, text, upload: null, frontOnly: true }, shape);
       const sheets: CardSheets = {
-        front: copySide(front),
+        front: printPrice(copySide(front), { price, per, stock: settings.stock, ink: settings.ink }),
         back: drawPackageBack(front.albedo.width, front.albedo.height, {
           title: text.title,
-          price,
+          price: `${price} ${per}`,
           features,
           stock: settings.stock,
           ink: settings.ink,
@@ -83,7 +89,9 @@ export default function PackageCard({
       <div ref={stageRef} className="package__stage" aria-hidden="true" />
       <figcaption className="package__caption">
         <span className="card__title">{text.title}</span>
-        <span className="package__price">{price}</span>
+        <span className="package__price">
+          {price} {per}
+        </span>
         <button className="btn" type="button" onClick={() => cardRef.current?.flipOver()}>
           Flip Card
         </button>

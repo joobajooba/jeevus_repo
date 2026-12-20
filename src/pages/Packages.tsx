@@ -2,14 +2,14 @@ import PackageCard from "@/components/PackageCard";
 import type { HoloSettings, HoloText } from "@/data/holo-card-presets";
 import type { PackageFeature } from "@/lib/package-card/back";
 
-/** The holo card look, as given (Trading layout, fox art, chrome foil). */
+/** The holo card look, as given (Badge layout, peaks art, spectrum foil). */
 const BASE: HoloSettings = {
-  template: "trading",
-  art: "fox",
-  foil: "chrome",
-  foilGain: 0.7,
+  template: "badge",
+  art: "peaks",
+  foil: "spectrum",
+  foilGain: 1,
   foilScale: 1,
-  hue: 0,
+  hue: 300,
   chroma: 1,
   sparkle: 0.7,
   artFoil: 0.8,
@@ -20,13 +20,13 @@ const BASE: HoloSettings = {
   ambient: 0.9,
   bloom: 0.7,
   lightColor: "#ffffff",
-  tilt: 22,
+  tilt: 20,
   bounce: 0.55,
   sway: 0.6,
   gyro: true,
-  stock: "#141019",
-  ink: "#fff1dc",
-  edge: "#2a1a22",
+  stock: "#07131a",
+  ink: "#e9fff8",
+  edge: "#123a3a",
   finish: "foil",
   radius: 0.042,
   thickness: 0.016,
@@ -35,7 +35,7 @@ const BASE: HoloSettings = {
   artX: 0,
   artY: 0,
   background: "#07070c",
-  glowColor: "#ff7a3c",
+  glowColor: "#44e7b0",
   glow: 0.8,
 };
 
@@ -45,12 +45,14 @@ const PACKAGES: {
   settings: HoloSettings;
   text: HoloText;
   price: string;
+  per: string;
   features: PackageFeature[];
 }[] = [
   {
     settings: BASE,
-    text: { eyebrow: "Jeevus · Package", title: "Basic Package", subtitle: "£50.00 per month", number: "£50.00/mo" },
-    price: "£50.00 per month",
+    text: { eyebrow: "Jeevus", title: "Basic Package", subtitle: "Monthly subscription", number: "" },
+    price: "£50.00",
+    per: "per month",
     features: [
       { label: "Max 2 Bots at once", included: true },
       { label: "UK Sites only", included: true },
@@ -63,8 +65,9 @@ const PACKAGES: {
   {
     // Premium: the same card in gold leaf with a warm gold glow.
     settings: { ...BASE, foil: "gold", glowColor: "#ffc24a" },
-    text: { eyebrow: "Jeevus · Package", title: "Premium Package", subtitle: "£120.00 per month", number: "£120.00/mo" },
-    price: "£120.00 per month",
+    text: { eyebrow: "Jeevus", title: "Premium Package", subtitle: "Monthly subscription", number: "" },
+    price: "£120.00",
+    per: "per month",
     features: [
       { label: "Max 10 Bots at once", included: true },
       { label: "No region lock", included: true },
