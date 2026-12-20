@@ -1,0 +1,845 @@
+/*
+ * Glass components. Every surface, container and control is built from
+ * .glass plus a modifier. Only tokens from tokens.css are used here.
+ */
+
+/* ── Surface ─────────────────────────────────────────────────────── */
+.glass {
+  position: relative;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+
+.glass--strong {
+  background: var(--glass-bg-strong);
+}
+
+/* Nested glass (a tile inside a card): lighter tint, no extra blur. */
+.glass--inset {
+  background: var(--glass-bg-subtle);
+  box-shadow: var(--glass-highlight);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(255 255 255 / 0.88);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: rgb(255 255 255 / 0.92);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* ── Card ────────────────────────────────────────────────────────── */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad);
+  padding: var(--pad);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.card__title {
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--text-1);
+}
+
+.hint {
+  font-size: var(--text-sm);
+  color: var(--text-3);
+}
+
+.hint:empty {
+  display: none;
+}
+
+/* ── Stat (big number + delta + sparkline) ───────────────────────── */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 25%);
+  min-height: 0;
+  padding: var(--pad) 0;
+  overflow: hidden;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  min-height: 0;
+  padding: 0 var(--pad);
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--glass-divider);
+}
+
+.stat__label {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-1);
+  white-space: normal; /* long headers wrap so wide tables fit */
+  vertical-align: bottom;
+}
+
+.stat__value {
+  font-size: clamp(var(--text-lg), 2.2vw, var(--text-2xl));
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__delta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat__delta span:last-child {
+  color: var(--text-3);
+}
+
+.stat__spark {
+  flex: 1;
+  min-height: 24px;
+  margin-top: var(--space-2);
+}
+
+@media (max-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(2, 50%);
+    row-gap: var(--pad);
+  }
+
+  .stat:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stat__spark {
+    min-height: 40px;
+  }
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-h);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg-subtle);
+  box-shadow: var(--glass-highlight);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.btn:hover {
+  background: var(--glass-bg-hover);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--primary {
+  background: var(--accent);
+  border-color: transparent;
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.btn--primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn--alert {
+  background: var(--alert-soft);
+  border-color: var(--alert-border);
+  color: var(--text-1);
+}
+
+.btn--alert:hover {
+  background: var(--alert-soft-hover);
+}
+
+.btn--icon {
+  width: var(--control-h);
+  padding: 0;
+}
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+/* ── Form controls ───────────────────────────────────────────────── */
+.fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fieldset legend {
+  margin-bottom: var(--space-2);
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+/* Segmented control built from radio buttons. */
+.segmented {
+  display: flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg-subtle);
+}
+
+.segmented label {
+  flex: 1;
+  position: relative;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segmented span {
+  display: block;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  text-align: center;
+  cursor: pointer;
+}
+
+.segmented input:checked + span {
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow);
+  font-weight: 600;
+}
+
+.segmented input:focus-visible + span {
+  box-shadow: var(--focus-ring);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--control-h);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.check:hover {
+  background: var(--glass-bg-hover);
+}
+
+.check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* ── Nav items (sidebar) ─────────────────────────────────────────── */
+.nav-item {
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.nav-item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.nav-item:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+  color: var(--text-1);
+}
+
+.nav-item[aria-current="page"] {
+  background: var(--glass-bg-strong);
+  border-color: var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  color: var(--accent);
+}
+
+/* ── Charts ──────────────────────────────────────────────────────── */
+.chart {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.chart svg {
+  overflow: visible;
+}
+
+.chart__axis {
+  fill: var(--text-3);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart__grid {
+  stroke: var(--glass-divider);
+  stroke-dasharray: 4 4;
+}
+
+.chart__bar {
+  fill: var(--data-1);
+}
+
+.chart__hit {
+  fill: transparent;
+  cursor: default;
+  outline: none;
+}
+
+.chart__hit:hover + .chart__bar,
+.chart__hit:focus-visible + .chart__bar {
+  fill: var(--accent-hover);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  font-size: var(--text-xs);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.tooltip strong {
+  display: block;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.map__land {
+  stroke: rgb(255 255 255 / 0.7);
+  stroke-width: 0.5;
+}
+
+.map__land[data-has-value]:hover {
+  stroke: var(--text-1);
+  stroke-width: 1;
+}
+
+.legend-ramp {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--text-3);
+}
+
+.legend-ramp__bar {
+  flex: 1;
+  max-width: 140px;
+  height: 8px;
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--data-seq-low), var(--data-seq-high));
+}
+
+/* ── Filters panel (side sheet built on <dialog>) ────────────────── */
+.sheet {
+  inset: 0 0 0 auto;
+  width: min(360px, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--glass-border);
+  border-radius: 0;
+  color: var(--text-1);
+  overscroll-behavior: contain;
+}
+
+.sheet::backdrop {
+  background: var(--scrim);
+}
+
+.sheet__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-4);
+  overflow-y: auto;
+}
+
+.sheet__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sheet__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+
+.sheet__text li + li {
+  margin-top: var(--space-2);
+}
+
+.sheet__footer {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.sheet__footer .btn {
+  flex: 1;
+}
+
+/* ── Trend colours (always paired with an arrow icon) ───────────── */
+.trend--up {
+  color: var(--positive);
+}
+
+.trend--down {
+  color: var(--negative);
+}
+
+/* ── Tables (scroll inside their panel; header stays pinned) ────── */
+.table-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg-subtle);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-divider) transparent;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: var(--text-sm);
+  color: var(--text-1);
+}
+
+/* Table text is all full black, N/A included. */
+.table .tier--none {
+  color: var(--text-1);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--glass-divider);
+}
+
+.table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--glass-bg-solid);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+  backdrop-filter: var(--glass-blur-sm);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.table tbody tr:hover {
+  background: var(--glass-bg-hover);
+}
+
+/* Alignment: titles and cells left; number columns (prices, ages) right,
+   title included, so each title lines up with its values. */
+.table th,
+.table td {
+  text-align: left;
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-empty {
+  padding: var(--pad);
+}
+
+.tier {
+  display: inline-block;
+  min-width: 64px;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  text-align: center;
+}
+
+.tier--none {
+  color: var(--text-3);
+}
+
+.tier--basic {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+}
+
+.tier--premium {
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+/* ── Mind map (SVG: centre subject, branches left and right) ───── */
+.mm__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.mm {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--glass-bg-subtle);
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--glass-divider) transparent;
+}
+
+/* margin: auto centres the map when it is smaller than the panel and
+   keeps every edge reachable by scrolling when it is bigger. */
+.mm__svg {
+  flex-shrink: 0;
+  margin: auto;
+}
+
+.mm__link {
+  fill: none;
+  stroke: var(--branch);
+  stroke-width: 1.5;
+  stroke-opacity: 0.7;
+}
+
+.mm__n rect {
+  fill: color-mix(in oklab, var(--branch) 16%, white);
+  stroke: var(--branch);
+  stroke-width: 1.5;
+}
+
+.mm__n text {
+  fill: var(--text-1);
+  font-size: 13px;
+}
+
+.mm__n--d1 text {
+  font-weight: 600;
+}
+
+.mm__n--leaf rect {
+  fill: var(--glass-bg-solid);
+  stroke-opacity: 0.5;
+}
+
+.mm__n--d0 rect {
+  fill: var(--accent);
+  stroke: none;
+}
+
+.mm__n--d0 text {
+  fill: var(--on-accent);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.mm__badge rect {
+  fill: rgb(255 255 255 / 0.75);
+  stroke: none;
+}
+
+.mm__badge text {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.mm__n--d0 .mm__badge rect {
+  fill: rgb(255 255 255 / 0.25);
+}
+
+.mm__n[role="button"] {
+  cursor: pointer;
+  outline: none;
+}
+
+.mm__n[role="button"]:hover rect:first-child {
+  stroke-width: 2.5;
+}
+
+.mm__n[role="button"]:focus-visible rect:first-child {
+  stroke: var(--text-1);
+  stroke-width: 2.5;
+}
+
+/* Codes and IDs (invoice numbers, discount codes) */
+.mono {
+  white-space: nowrap;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95em;
+}
+
+/* Two-line cell (e.g. a date range) */
+.stack {
+  display: inline-flex;
+  flex-direction: column;
+}
+
+/* ── Site navbar ─────────────────────────────────────────────────── */
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: calc(var(--nav-h) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) max(var(--pad), env(safe-area-inset-right)) 0
+    max(var(--pad), env(safe-area-inset-left));
+}
+
+/* Full-bleed: flush to the top and both sides, so no corners or side borders. */
+.navbar.glass {
+  border-width: 0 0 1px;
+  border-radius: 0;
+}
+
+.navbar__brand {
+  margin-right: auto;
+  font-size: var(--text-lg);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.navbar__links {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.navbar__link {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text-2);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.navbar__link:hover {
+  background: var(--glass-bg-hover);
+  color: var(--text-1);
+}
+
+.navbar__link[aria-current="page"] {
+  background: var(--glass-bg-strong);
+  color: var(--accent);
+}
+
+/* Account picture: a rounded square (an icon until accounts exist). */
+.navbar__avatar {
+  display: grid;
+  place-items: center;
+  width: var(--control-h);
+  height: var(--control-h);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* ── Plain page panel (Home, Options, placeholders) ──────────────── */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pad);
+  height: 100%;
+  padding: var(--pad);
+  overflow: auto;
+  outline: none;
+}
+
+.panel--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ── Options tiles: rounded squares ──────────────────────────────── */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+  gap: var(--pad);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  aspect-ratio: 1;
+  padding: var(--space-4);
+  color: var(--text-1);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.tile svg {
+  color: var(--accent);
+}
+
+.tile:hover {
+  background: var(--glass-bg-hover);
+}
+
+.tile:active {
+  transform: scale(0.98);
+}
+
+/* ── Packages: two holo cards side by side, centred ─────────────── */
+.packages {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  align-items: stretch;
+  justify-content: center;
+  gap: var(--pad);
+}
+
+.package {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(44%, 520px);
+  min-height: 0;
+  margin: 0;
+}
+
+.package__stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.package__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.package__price {
+  margin-right: auto;
+  color: var(--text-2);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 720px) {
+  .packages {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .package {
+    width: 100%;
+    height: 70vh;
+    flex: none;
+  }
+}

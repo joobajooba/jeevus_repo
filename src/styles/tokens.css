@@ -1,0 +1,102 @@
+/*
+ * Design tokens: the single source of truth for colour, glass, space, type
+ * and motion. Components use these variables, never raw values.
+ * Rules and reasoning: docs/design-system.md
+ */
+:root {
+  /* Background gradient stops (static, no animation) */
+  --bg-cream: #fdf6df;
+  --bg-peach: #f6d0c4;
+  --bg-mauve: #c9b7c4;
+  --bg-sky: #93c6d8;
+
+  /* Accent: one blue for primary actions, focus and the data series */
+  --accent: #2370cd;
+  --accent-hover: #1b64be;
+  --accent-soft: rgb(35 112 205 / 0.12);
+  --on-accent: #ffffff;
+
+  /* Data (sequential blue ramp, dataviz-validated) */
+  --data-1: #257de0;
+  --data-seq-low: #cce3fd;
+  --data-seq-high: #0f4a96;
+  --data-none: rgb(22 22 29 / 0.16);
+
+  /* Categories (mind map branches): the dataviz categorical order, then
+     three extra hues. Always shown with a text label, never colour alone. */
+  --cat-1: #257de0;
+  --cat-2: #f47230;
+  --cat-3: #00b894;
+  --cat-4: #f2a600;
+  --cat-5: #ee7fac;
+  --cat-6: #008a17;
+  --cat-7: #6a4ce2;
+  --cat-8: #ec4647;
+  --cat-9: #0f8fa8;
+  --cat-10: #9a6b3f;
+  --cat-11: #5b6b82;
+
+  /* Highlight for notes the user must not miss (pastel red) */
+  --alert-soft: #f8d3d0;
+  --alert-soft-hover: #f3bfbb;
+  --alert-border: #eba29c;
+
+  /* Status text (dark enough for text on light glass) */
+  --positive: #0b7a20;
+  --negative: #c42e2f;
+
+  /* Text on glass (always dark: glass is always light) */
+  --text-1: #16161d;
+  --text-2: rgb(22 22 29 / 0.74);
+  --text-3: rgb(22 22 29 / 0.6);
+
+  /* Glass surfaces */
+  --glass-bg: rgb(255 255 255 / 0.46);
+  --glass-bg-strong: rgb(255 255 255 / 0.7);
+  --glass-bg-solid: rgb(255 255 255 / 0.94); /* pinned headers: rows scroll under them */
+  --glass-bg-subtle: rgb(255 255 255 / 0.38);
+  --glass-bg-hover: rgb(255 255 255 / 0.62);
+  --glass-border: rgb(255 255 255 / 0.65);
+  --glass-divider: rgb(22 22 29 / 0.1);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.7);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-blur-sm: blur(12px) saturate(130%);
+  --glass-shadow: 0 10px 30px -14px rgb(70 55 90 / 0.3);
+  --scrim: rgb(40 30 60 / 0.18);
+
+  /* Radius: one value for every box and control */
+  --radius: 4px;
+
+  /* Space. --pad is 1% of the screen width, used for container padding on
+     all four sides and for the gaps between widgets, so spacing is the same
+     size horizontally and vertically. Clamped so it stays usable on very
+     small or very large screens. */
+  --pad: clamp(8px, 1vw, 20px);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+
+  /* Type */
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2rem;
+
+  /* Layout */
+  --sidebar-w: 64px;
+  --header-h: 64px;
+  --nav-h: 56px;
+  --control-h: 40px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px var(--accent);
+}
