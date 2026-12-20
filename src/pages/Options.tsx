@@ -5,6 +5,7 @@ export const OPTIONS: { title: string; href: string; icon: IconName }[] = [
   { title: "Home Page", href: "#/home", icon: "home" },
   { title: "Packages", href: "#/packages", icon: "package" },
   { title: "Jeevus Tool", href: "#/tool", icon: "tool" },
+  { title: "Discord Bot", href: "#/discord", icon: "bot" },
   { title: "Product Information", href: "#/product", icon: "info" },
   { title: "Contact Details", href: "#/contact", icon: "mail" },
   { title: "Product Plan", href: "#/plan", icon: "mindmap" },
@@ -20,7 +21,7 @@ export default function Options() {
         {OPTIONS.map((o) => (
           <li key={o.title}>
             <a className="tile glass glass--inset" href={o.href}>
-              <Icon name={o.icon} size={28} />
+              <Icon name={o.icon} size={36} />
               <span>{o.title}</span>
             </a>
           </li>
