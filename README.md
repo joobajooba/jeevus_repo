@@ -11,6 +11,8 @@ The Claude Code plugins our team uses, and why.
 | **Claude-Mem** | Persistent memory that captures and compresses what happens in each session. | Claude remembers past decisions and context between sessions, so we spend less time re-explaining. |
 | **Code Review** | Anthropic's official plugin that reviews a diff or pull request for bugs. | Catches correctness issues before merge and gives every PR a consistent first review. |
 | **Superpowers** | A skills library and workflow by obra that guides Claude through brainstorming, planning, TDD and debugging. | Claude plans before coding and follows proven practices, so work is more structured and reliable. Enabled for this repo in `.claude/settings.json`. |
+| **Taste Skill** | A frontend design skill by Leonxlnx for building and reviewing websites, landing pages and dashboards. | Pushes Claude away from generic "AI-looking" UI toward polished, original designs. Enabled for this repo in `.claude/settings.json`. |
+| **Web Design Guidelines** | Vercel's skill that reviews UI code against their Web Interface Guidelines. | Flags accessibility, forms, performance and UX issues by file and line. Lives in `.claude/skills/web-design-guidelines`. |
 
 ## Other Tools
 
