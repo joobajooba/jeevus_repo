@@ -5,6 +5,7 @@ import { PLAN } from "@/data/plan";
 
 type PlanSheet = "limits" | "questions" | null;
 
+/** Product Plan page: the high-level mind map, read from Plans/. */
 export default function Plan() {
   const [sheet, setSheet] = useState<PlanSheet>(null);
   const limits = PLAN.notes.find((n) => /legal/i.test(n.title));
@@ -24,10 +25,9 @@ export default function Plan() {
   );
 
   return (
-    <div className="page">
-      <section className="glass card" aria-label={PLAN.title}>
-        <MindMap root={PLAN.map} actions={actions} />
-      </section>
+    <main id="main" className="glass panel" tabIndex={-1}>
+      <h1 className="card__title">High-Level Mindmap</h1>
+      <MindMap root={PLAN.map} actions={actions} />
 
       {limits && (
         <Sheet open={sheet === "limits"} title={limits.title} onClose={() => setSheet(null)}>
@@ -43,6 +43,6 @@ export default function Plan() {
           ))}
         </ul>
       </Sheet>
-    </div>
+    </main>
   );
 }

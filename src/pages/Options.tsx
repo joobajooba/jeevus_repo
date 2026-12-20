@@ -7,6 +7,8 @@ export const OPTIONS: { title: string; href: string; icon: IconName }[] = [
   { title: "Jeevus Tool", href: "#/tool", icon: "tool" },
   { title: "Product Information", href: "#/product", icon: "info" },
   { title: "Contact Details", href: "#/contact", icon: "mail" },
+  { title: "Product Plan", href: "#/plan", icon: "mindmap" },
+  { title: "Accounts", href: "#/accounts", icon: "user" },
   { title: "Admin Analytics", href: "#/admin/dashboard", icon: "chart" },
 ];
 

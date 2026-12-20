@@ -4,10 +4,9 @@ import FiltersPanel from "@/components/FiltersPanel";
 import Dashboard from "@/pages/Dashboard";
 import DataTables from "@/pages/DataTables";
 import Audience from "@/pages/Audience";
-import Plan from "@/pages/Plan";
 import { DEFAULT_FILTERS, REGIONS, type Filters } from "@/data/sample";
 
-export type AdminPageId = "dashboard" | "tables" | "audience" | "plan";
+export type AdminPageId = "dashboard" | "tables" | "audience";
 type PageId = AdminPageId;
 
 /** Admin Analytics sidebar pages, at #/admin/<id>. */
@@ -15,7 +14,6 @@ export const ADMIN_PAGES: { id: PageId; title: string; icon: IconName; filters: 
   { id: "dashboard", title: "Analytical Dashboard", icon: "chart", filters: true },
   { id: "tables", title: "Product Sales", icon: "table", filters: false },
   { id: "audience", title: "Users", icon: "users", filters: true },
-  { id: "plan", title: "Product Plan", icon: "mindmap", filters: false },
 ];
 
 export default function Admin({ pageId }: { pageId: PageId }) {
@@ -81,7 +79,6 @@ export default function Admin({ pageId }: { pageId: PageId }) {
           {pageId === "dashboard" && <Dashboard filters={filters} />}
           {pageId === "tables" && <DataTables />}
           {pageId === "audience" && <Audience filters={filters} />}
-          {pageId === "plan" && <Plan />}
         </main>
       </div>
 
