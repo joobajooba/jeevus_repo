@@ -3,6 +3,7 @@ import { formatCurrency, formatIsoWeek, formatNumber, formatShortDate } from "@/
 import { PURCHASES, type Purchase } from "@/data/purchases";
 
 const COLUMNS: Column<Purchase>[] = [
+  { key: "invoice", header: "Order/Invoice No.", render: (p) => <span className="mono">{p.invoice}</span> },
   { key: "week", header: "Purchase Week", render: (p) => formatIsoWeek(p.date) },
   { key: "day", header: "Purchase Day", numeric: true, render: (p) => formatShortDate(p.date) },
   { key: "first", header: "First Name", render: (p) => p.firstName },
@@ -11,6 +12,24 @@ const COLUMNS: Column<Purchase>[] = [
     key: "tier",
     header: "Tier Purchased",
     render: (p) => <span className={`tier tier--${p.tier.toLowerCase()}`}>{p.tier}</span>,
+  },
+  { key: "type", header: "Transaction Type", render: (p) => p.type },
+  {
+    key: "period",
+    header: "Billing Period",
+    numeric: true,
+    render: (p) => (
+      <span className="stack">
+        <span>{formatShortDate(p.period[0])} –</span>
+        <span>{formatShortDate(p.period[1])}</span>
+      </span>
+    ),
+  },
+  { key: "method", header: "Payment Method", render: (p) => p.paymentMethod },
+  {
+    key: "discount",
+    header: "Discount Code",
+    render: (p) => (p.discountCode ? <span className="mono">{p.discountCode}</span> : <span className="tier--none">N/A</span>),
   },
   { key: "price", header: "Tier Price", numeric: true, render: (p) => formatCurrency(p.price) },
 ];

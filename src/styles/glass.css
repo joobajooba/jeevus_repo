@@ -98,6 +98,8 @@
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-2);
+  white-space: normal; /* long headers wrap so wide tables fit */
+  vertical-align: bottom;
 }
 
 .stat__value {
@@ -468,7 +470,7 @@
 
 .table th,
 .table td {
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2);
   text-align: left;
   white-space: nowrap;
   border-bottom: 1px solid var(--glass-divider);
@@ -711,4 +713,16 @@ button.mm__node--d0:hover {
   gap: var(--space-2);
   margin: 0;
   padding-left: var(--space-4);
+}
+
+/* Codes and IDs (invoice numbers, discount codes) */
+.mono {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.95em;
+}
+
+/* Two-line cell (e.g. a date range) */
+.stack {
+  display: inline-flex;
+  flex-direction: column;
 }
