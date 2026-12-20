@@ -5,7 +5,7 @@ import { PURCHASES, type Purchase } from "@/data/purchases";
 const COLUMNS: Column<Purchase>[] = [
   { key: "invoice", header: "Order/Invoice No.", render: (p) => <span className="mono">{p.invoice}</span> },
   { key: "week", header: "Purchase Week", render: (p) => formatIsoWeek(p.date) },
-  { key: "day", header: "Purchase Day", numeric: true, render: (p) => formatShortDate(p.date) },
+  { key: "day", header: "Purchase Day", render: (p) => formatShortDate(p.date) },
   { key: "first", header: "First Name", render: (p) => p.firstName },
   { key: "last", header: "Last Name", render: (p) => p.lastName },
   {
@@ -17,7 +17,6 @@ const COLUMNS: Column<Purchase>[] = [
   {
     key: "period",
     header: "Billing Period",
-    numeric: true,
     render: (p) => (
       <span className="stack">
         <span>{formatShortDate(p.period[0])} –</span>

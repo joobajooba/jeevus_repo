@@ -103,7 +103,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 | `.sheet` on `<dialog>` | Side panels (`FiltersPanel.tsx`): focus trap, Esc and backdrop click close it |
 | `.nav-item` | Sidebar links; active one has `aria-current="page"` |
 | `.tooltip` | Chart hover readout |
-| `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header, numbers right-aligned |
+| `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header. Column titles centred, cells left-aligned, numeric values (prices, ages; `numeric: true`) right-aligned. Dates, weeks and codes count as text |
 | `.tier--none/basic/premium` | Membership tier labels |
 | `MindMap` + `.mm*` | Collapsible tree; starts on main branches only. Each branch takes `--cat-1…11`, its sub-branches inherit it |
 | `BarChart`, `GeoMap`, `Sparkline` | `src/components/charts/` (plain SVG, `d3-geo` for the map) |

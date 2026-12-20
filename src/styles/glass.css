@@ -471,7 +471,6 @@
 .table th,
 .table td {
   padding: var(--space-2);
-  text-align: left;
   white-space: nowrap;
   border-bottom: 1px solid var(--glass-divider);
 }
@@ -491,7 +490,16 @@
   background: var(--glass-bg-hover);
 }
 
-.table .num {
+/* Alignment: headers centred, cells left, numbers (prices, ages) right. */
+.table th {
+  text-align: center;
+}
+
+.table td {
+  text-align: left;
+}
+
+.table td.num {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }

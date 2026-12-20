@@ -15,8 +15,8 @@ const COLUMNS: Column<User>[] = [
     header: "Membership Tier",
     render: (u) => <span className={`tier tier--${u.tier === "N/A" ? "none" : u.tier.toLowerCase()}`}>{u.tier}</span>,
   },
-  { key: "created", header: "Account Created", numeric: true, render: (u) => formatShortDate(u.accountCreated) },
-  { key: "member", header: "Membership Sign-up", numeric: true, render: (u) => formatShortDate(u.memberSince) },
+  { key: "created", header: "Account Created", render: (u) => formatShortDate(u.accountCreated) },
+  { key: "member", header: "Membership Sign-up", render: (u) => formatShortDate(u.memberSince) },
 ];
 
 export default function Audience({ filters }: { filters: Filters }) {
