@@ -4,15 +4,18 @@ Jeevus: a data and analytics frontend. React 19 + TypeScript + Vite, plain CSS.
 
 ## Before any UI work
 
-Read `docs/design-system.md` and follow it. In short: every container and control
-is dark glass (`.glass`, `.btn`, `.field`), text is light, one amber accent,
+Read `docs/design-system.md` and follow it. In short: static pastel gradient
+background, every container and control is light glass with dark text, 4px corners,
+`--pad` (≈2% of screen width) for container padding and widget gaps, one blue accent,
 all values come from `src/styles/tokens.css`.
 
 ## Map
 
 - `src/App.tsx`: app shell and the overview page
-- `src/components/`: React components (`InkFluidBackground`, `Icon`)
-- `src/lib/fluid/`: fluid background engine. **Verbatim third-party code: never edit.**
+- `src/components/`: React components (`Icon`, `FiltersPanel`)
+- `src/components/charts/`: `BarChart`, `GeoMap`, `Sparkline` (plain SVG)
+- `src/data/sample.ts`: seeded sample data and number/date formatters
+- `src/hooks/`: small hooks (`useSize`)
 - `src/styles/`: `tokens.css` (variables) → `base.css` (reset) → `glass.css` (components) → `layout.css` (shell, grid)
 - `docs/`: design system and other docs
 

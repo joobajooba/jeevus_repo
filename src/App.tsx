@@ -1,44 +1,32 @@
-import { useState } from "react";
-import InkFluidBackground from "@/components/InkFluidBackground";
+import { useMemo, useState } from "react";
 import Icon, { type IconName } from "@/components/Icon";
+import FiltersPanel from "@/components/FiltersPanel";
+import Sparkline from "@/components/charts/Sparkline";
+import BarChart from "@/components/charts/BarChart";
+import GeoMap from "@/components/charts/GeoMap";
+import { DEFAULT_FILTERS, REGIONS, formatPercent, getDashboardData, type Filters } from "@/data/sample";
 
-// Sample content so the layout can be judged. Replace with real data later.
 const NAV: { label: string; icon: IconName; current?: boolean }[] = [
-  { label: "Overview", icon: "grid", current: true },
-  { label: "Analytics", icon: "chart" },
+  { label: "Analytical Dashboard", icon: "chart", current: true },
+  { label: "Data Tables", icon: "table" },
   { label: "Audience", icon: "users" },
-  { label: "Sources", icon: "layers" },
-];
-
-const KPIS = [
-  { label: "Revenue", value: "$120.9K", delta: "+12.4%", up: true },
-  { label: "Active Users", value: "8,412", delta: "+3.1%", up: true },
-  { label: "Conversion", value: "4.2%", delta: "−0.6%", up: false },
-  { label: "Avg. Session", value: "6m 41s", delta: "+18s", up: true },
-];
-
-const ACTIVITY = [
-  { initials: "AB", name: "Aria Bailey", detail: "Exported Q4 report", time: "2m" },
-  { initials: "TG", name: "Thomas Garcia", detail: "Added data source", time: "14m" },
-  { initials: "EH", name: "Ethan Hernandez", detail: "Shared a dashboard", time: "1h" },
-  { initials: "AK", name: "Ariana Baker", detail: "Updated alert rules", time: "3h" },
 ];
 
 export default function App() {
-  const [motionPaused, setMotionPaused] = useState(false);
+  const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const data = useMemo(() => getDashboardData(filters), [filters]);
+  const activeFilters =
+    (filters.range !== DEFAULT_FILTERS.range ? 1 : 0) + (filters.regions.length !== REGIONS.length ? 1 : 0);
 
   return (
     <div className="app">
-      <InkFluidBackground paused={motionPaused} />
       <a className="skip-link" href="#main">
-        Skip to content
+        Skip to Content
       </a>
 
       <div className="app__shell">
         <nav className="sidebar glass" aria-label="Main">
-          <a className="sidebar__brand" href="/" aria-label="Jeevus home" translate="no">
-            J
-          </a>
           <ul className="sidebar__nav">
             {NAV.map((item) => (
               <li key={item.label}>
@@ -54,112 +42,86 @@ export default function App() {
               </li>
             ))}
           </ul>
-          <div className="sidebar__end">
-            <button
-              className="nav-item"
-              type="button"
-              aria-pressed={motionPaused}
-              aria-label={motionPaused ? "Play Background Animation" : "Pause Background Animation"}
-              title={motionPaused ? "Play background" : "Pause background"}
-              onClick={() => setMotionPaused((p) => !p)}
-            >
-              <Icon name={motionPaused ? "play" : "pause"} />
-            </button>
-            <a className="nav-item" href="#" aria-label="Settings" title="Settings">
-              <Icon name="settings" />
-            </a>
-          </div>
+          <a className="nav-item sidebar__end" href="#" aria-label="Settings" title="Settings">
+            <Icon name="settings" />
+          </a>
         </nav>
 
         <div className="app__column">
           <header className="topbar glass">
-            <h1 className="topbar__title">Overview</h1>
-            <form className="topbar__search" role="search" onSubmit={(e) => e.preventDefault()}>
-              <label className="field">
-                <Icon name="search" size={18} />
-                <span className="sr-only">Search</span>
-                <input type="search" name="q" placeholder="Search reports…" autoComplete="off" spellCheck={false} />
-              </label>
-            </form>
-            <div className="topbar__actions">
-              <button className="btn btn--icon" type="button" aria-label="Notifications">
-                <Icon name="bell" size={18} />
-              </button>
-              <button className="btn btn--primary" type="button">
-                <Icon name="plus" size={18} />
-                <span className="btn__label">New Report</span>
-              </button>
-            </div>
+            <h1 className="topbar__title">Analytical Dashboard</h1>
+            <button
+              className="btn"
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={filtersOpen}
+              onClick={() => setFiltersOpen(true)}
+            >
+              <Icon name="filter" size={18} />
+              Filters
+              {activeFilters > 0 && (
+                <span className="badge" aria-label={`${activeFilters} active`}>
+                  {activeFilters}
+                </span>
+              )}
+            </button>
           </header>
 
           <main id="main" className="app__main" tabIndex={-1}>
             <div className="grid">
-              {KPIS.map((kpi) => (
-                <section key={kpi.label} className="glass card span-3" aria-label={kpi.label}>
-                  <div className="card__header">
-                    <h2 className="card__title">{kpi.label}</h2>
-                    <Icon name="arrowUpRight" size={18} />
-                  </div>
-                  <p className="card__value">{kpi.value}</p>
-                  <p className={`card__meta tabular ${kpi.up ? "trend--up" : "trend--down"}`}>
-                    {kpi.delta} <span className="card__meta">vs last month</span>
-                  </p>
-                </section>
-              ))}
-
-              <section className="glass card span-8" aria-labelledby="trend-title">
-                <div className="card__header">
-                  <h2 id="trend-title" className="card__title">
-                    Revenue Trend
-                  </h2>
-                  <button className="btn" type="button">
-                    This Year
-                  </button>
-                </div>
-                <div className="chart-slot">Chart Goes Here</div>
+              <section className="glass stats span-12" aria-label="Key metrics">
+                {data.kpis.map((kpi) => {
+                  const up = kpi.delta >= 0;
+                  return (
+                    <div key={kpi.label} className="stat">
+                      <h2 className="stat__label">{kpi.label}</h2>
+                      <p className="stat__value">{kpi.value}</p>
+                      <p className={`stat__delta ${up ? "trend--up" : "trend--down"}`}>
+                        <Icon name={up ? "arrowUp" : "arrowDown"} size={14} />
+                        <span className="sr-only">{up ? "Up" : "Down"}</span>
+                        {formatPercent(Math.abs(kpi.delta))}
+                        <span>vs previous {filters.range} days</span>
+                      </p>
+                      <Sparkline data={kpi.spark} trend={up ? "up" : "down"} />
+                    </div>
+                  );
+                })}
               </section>
 
-              <section className="glass card span-4" aria-labelledby="activity-title">
+              <section className="glass card span-8" aria-labelledby="sessions-title">
                 <div className="card__header">
-                  <h2 id="activity-title" className="card__title">
-                    Recent Activity
+                  <h2 id="sessions-title" className="card__title">
+                    Sessions per Day
                   </h2>
-                  <span className="chip">
-                    <span className="dot trend--up" aria-hidden="true" />
-                    Live
-                  </span>
+                  <span className="hint">Last {filters.range} days</span>
                 </div>
-                <ul className="list">
-                  {ACTIVITY.map((row) => (
-                    <li key={row.name} className="list__row glass glass--inset">
-                      <span className="avatar" aria-hidden="true">
-                        {row.initials}
-                      </span>
-                      <div className="list__main">
-                        <p className="list__title">{row.name}</p>
-                        <p className="list__sub">{row.detail}</p>
-                      </div>
-                      <span className="list__sub tabular">{row.time}</span>
-                    </li>
-                  ))}
-                </ul>
+                <BarChart data={data.daily} label="Sessions" />
               </section>
 
-              <section className="glass card span-12" aria-labelledby="sources-title">
+              <section className="glass card span-4" aria-labelledby="geo-title">
                 <div className="card__header">
-                  <h2 id="sources-title" className="card__title">
-                    Traffic by Source
+                  <h2 id="geo-title" className="card__title">
+                    Sessions by Country
                   </h2>
-                  <button className="btn btn--outline" type="button">
-                    View All
-                  </button>
                 </div>
-                <div className="chart-slot">Chart Goes Here</div>
+                <GeoMap data={data.countries} label="Sessions" />
+                <div className="legend-ramp" aria-hidden="true">
+                  Fewer
+                  <span className="legend-ramp__bar" />
+                  More
+                </div>
               </section>
             </div>
           </main>
         </div>
       </div>
+
+      <FiltersPanel
+        open={filtersOpen}
+        value={filters}
+        onApply={setFilters}
+        onClose={() => setFiltersOpen(false)}
+      />
     </div>
   );
 }

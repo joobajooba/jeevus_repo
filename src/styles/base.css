@@ -17,7 +17,7 @@ body {
   font-size: var(--text-md);
   line-height: 1.5;
   color: var(--text-1);
-  background: var(--paper);
+  background-color: var(--bg-mauve);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -37,7 +37,7 @@ h3 {
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 button,
@@ -83,9 +83,9 @@ svg {
   left: var(--space-2);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius);
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
   font-weight: 600;
   text-decoration: none;
   transform: translateY(-200%);

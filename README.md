@@ -1,6 +1,6 @@
 # jeevus_repo
 
-A data and analytics frontend with a dark glass design over a live fluid background.
+A data and analytics frontend with a light glass design over a pastel gradient.
 
 ## Run it locally
 
@@ -19,9 +19,9 @@ The site opens at http://localhost:5173. Edits reload instantly. Stop it with `C
 
 | Path | What's there |
 | --- | --- |
-| `src/App.tsx` | App shell and the overview page |
-| `src/components/` | React components |
-| `src/lib/fluid/` | Fluid background engine (third-party, do not edit) |
+| `src/App.tsx` | App shell and the Analytical Dashboard page |
+| `src/components/` | React components (charts in `charts/`) |
+| `src/data/` | Sample data (replace with real data later) |
 | `src/styles/` | Design tokens, glass components and layout CSS |
 | `docs/design-system.md` | The design rules: read before building UI |
 | `CLAUDE.md` | Notes Claude reads at the start of every session |
