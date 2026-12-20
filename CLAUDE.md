@@ -11,12 +11,13 @@ all values come from `src/styles/tokens.css`. No page scrolling: widgets are siz
 
 ## Map
 
-- `src/App.tsx`: site navbar and hash routing (`#/home`, `#/options`, `#/plan`, `#/admin/<page>`)
-- `src/pages/`: `Home`, `Options`, `Placeholder`, `Plan` (Product Plan, mind map); `Admin` (sidebar shell) with `Dashboard`, `DataTables`, `Audience` (users)
-- `src/components/`: React components (`Icon`, `Sheet`, `FiltersPanel`, `DataTable`, `MindMap`)
+- `src/App.tsx`: site navbar and hash routing (`#/home`, `#/options`, `#/plan`, `#/packages`, `#/admin/<page>`)
+- `src/pages/`: `Home`, `Options`, `Placeholder`, `Plan` (Product Plan, mind map), `Packages` (holo cards); `Admin` (sidebar shell) with `Dashboard`, `DataTables`, `Audience` (users)
+- `src/components/`: React components (`Icon`, `Sheet`, `FiltersPanel`, `DataTable`, `MindMap`, `PackageCard`)
 - `src/components/charts/`: `BarChart`, `GeoMap`, `Sparkline` (plain SVG)
 - `src/data/`: seeded sample data (`sample`, `users`, `purchases` built from users) and `format.ts` (numbers, dd/mm/yyyy dates, YYWW weeks)
 - `src/hooks/`: small hooks (`useSize`)
+- `src/lib/holo-card/` + `src/data/holo-card-presets.ts`: holographic card engine. **Verbatim third-party code: never edit.** Customise through `src/lib/package-card/` instead.
 - `src/styles/`: `tokens.css` (variables) → `base.css` (reset) → `glass.css` (components) → `layout.css` (shell, grid)
 - `docs/`: design system and other docs
 - `Plans/`: product plans. The Plan page reads `Plans/Mindmap - Initial Plan.md` directly (`src/data/plan.ts`), so edit the Markdown to change the page.

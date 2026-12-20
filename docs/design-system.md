@@ -85,7 +85,7 @@ hex, radii or shadows. Need a new value? Add a token first.
   left, Home and Options links on the right, then the account square (`.navbar__avatar`).
 - Routes (URL hash): `#/home` blank landing page (the default), `#/options` tiles
   (`.tiles` > `.tile`, square glass links), `#/plan` Product Plan (the "High-Level
-  Mindmap"), `#/packages`, `#/tool`, `#/product`, `#/contact`, `#/accounts` placeholders, `#/admin/<page>` Admin Analytics.
+  Mindmap"), `#/packages` Packages (two holo cards), `#/tool`, `#/product`, `#/contact`, `#/accounts` placeholders, `#/admin/<page>` Admin Analytics.
 - Admin Analytics shell: a glass title bar across the **full width** at the top (`--header-h`, 64px,
   the same height on every page), with the sidebar and the page below it.
   Below 720 px the sidebar becomes a bottom bar.
@@ -117,6 +117,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 | `.nav-item` | Sidebar links; active one has `aria-current="page"` |
 | `.tooltip` | Chart hover readout |
 | `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header. Titles and cells left-aligned; number columns (prices, ages; `numeric: true`) right-aligned, title included. Dates, weeks and codes count as text. All table text is `--text-1` (black); column titles and card titles are bold (700) |
+| `PackageCard` + `.packages` | Holographic WebGL2 package card (`src/lib/holo-card/`, verbatim third-party code: never edit). Front: name + price; back (`src/lib/package-card/back.ts`): one boxed row per feature, green tick included, red cross not. Flips on drag or "Flip Card" |
 | `.tier--none/basic/premium` | Membership tier labels |
 | `MindMap` + `.mm*` | SVG mind map: subject in the centre, main branches split left and right, curved links. Starts on main branches only; click to open/close. Each branch takes `--cat-1…11`, its sub-branches inherit it. Shrinks to fit (down to 60%), then scrolls |
 | `BarChart`, `GeoMap`, `Sparkline` | `src/components/charts/` (plain SVG, `d3-geo` for the map) |
