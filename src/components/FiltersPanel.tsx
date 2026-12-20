@@ -1,12 +1,8 @@
-import { useEffect, useRef, useState } from "react";
-import Icon from "@/components/Icon";
+import { useEffect, useState } from "react";
+import Sheet from "@/components/Sheet";
 import { DEFAULT_FILTERS, RANGES, REGIONS, type Filters, type Region } from "@/data/sample";
 
-/**
- * Side sheet with the dashboard filters. Built on <dialog>, so focus is
- * trapped, Esc closes it and the page behind is inert.
- * Changes are drafted and only applied on "Apply Filters".
- */
+/** Dashboard and Users filters. Changes are drafted and only applied on "Apply Filters". */
 export default function FiltersPanel({
   open,
   value,
@@ -18,18 +14,9 @@ export default function FiltersPanel({
   onApply: (f: Filters) => void;
   onClose: () => void;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const [draft, setDraft] = useState(value);
-
   useEffect(() => {
-    const d = ref.current;
-    if (!d) return;
-    if (open && !d.open) {
-      setDraft(value);
-      d.showModal();
-    } else if (!open && d.open) {
-      d.close();
-    }
+    if (open) setDraft(value);
   }, [open, value]);
 
   const toggleRegion = (r: Region) =>
@@ -39,27 +26,15 @@ export default function FiltersPanel({
     }));
 
   return (
-    <dialog
-      ref={ref}
-      className="sheet glass glass--strong"
-      aria-labelledby="filters-title"
-      onClose={onClose}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
-    >
+    <Sheet open={open} title="Filters" onClose={onClose}>
       <form
         className="sheet__form"
-        method="dialog"
-        onSubmit={() => onApply(draft)}
+        onSubmit={(e) => {
+          e.preventDefault();
+          onApply(draft);
+          onClose();
+        }}
       >
-        <div className="card__header">
-          <h2 id="filters-title" className="card__title">
-            Filters
-          </h2>
-          <button className="btn btn--icon" type="button" aria-label="Close Filters" onClick={onClose}>
-            <Icon name="close" size={18} />
-          </button>
-        </div>
-
         <fieldset className="fieldset">
           <legend>Chart Range</legend>
           <div className="segmented">
@@ -101,6 +76,6 @@ export default function FiltersPanel({
           </button>
         </div>
       </form>
-    </dialog>
+    </Sheet>
   );
 }

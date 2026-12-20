@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import DataTable, { type Column } from "@/components/DataTable";
-import { formatNumber, formatShortDate } from "@/data/format";
+import { formatShortDate } from "@/data/format";
 import type { Filters } from "@/data/sample";
 import { USERS, type User } from "@/data/users";
 
@@ -24,15 +24,7 @@ export default function Audience({ filters }: { filters: Filters }) {
   const rows = useMemo(() => USERS.filter((u) => filters.regions.includes(u.region)), [filters.regions]);
   return (
     <div className="page">
-      <section className="glass card" aria-labelledby="users-title">
-        <div className="card__header">
-          <h2 id="users-title" className="card__title">
-            All Users
-          </h2>
-          <span className="hint" aria-live="polite">
-            {formatNumber(rows.length)} of {formatNumber(USERS.length)} users · sample data
-          </span>
-        </div>
+      <section className="glass card" aria-label="All Users">
         <DataTable caption="Users" columns={COLUMNS} rows={rows} />
       </section>
     </div>

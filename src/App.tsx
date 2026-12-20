@@ -4,7 +4,7 @@ import FiltersPanel from "@/components/FiltersPanel";
 import Dashboard from "@/pages/Dashboard";
 import DataTables from "@/pages/DataTables";
 import Audience from "@/pages/Audience";
-import Plan from "@/pages/Plan";
+import Plan, { PlanActions, type PlanSheet } from "@/pages/Plan";
 import { DEFAULT_FILTERS, REGIONS, type Filters } from "@/data/sample";
 
 type PageId = "dashboard" | "tables" | "audience" | "plan";
@@ -26,6 +26,7 @@ export default function App() {
   const [pageId, setPageId] = useState<PageId>(pageFromHash);
   const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  const [planSheet, setPlanSheet] = useState<PlanSheet>(null);
 
   useEffect(() => {
     const onHash = () => setPageId(pageFromHash());
@@ -48,6 +49,30 @@ export default function App() {
       </a>
 
       <div className="app__shell">
+        <header className="topbar glass">
+          <h1 className="topbar__title">{page.title}</h1>
+          <div className="topbar__actions">
+            {page.filters && (
+              <button
+                className="btn"
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={filtersOpen}
+                onClick={() => setFiltersOpen(true)}
+              >
+                <Icon name="filter" size={18} />
+                Filters
+                {activeFilters > 0 && (
+                  <span className="badge" aria-label={`${activeFilters} active`}>
+                    {activeFilters}
+                  </span>
+                )}
+              </button>
+            )}
+            {pageId === "plan" && <PlanActions sheet={planSheet} setSheet={setPlanSheet} />}
+          </div>
+        </header>
+
         <nav className="sidebar glass" aria-label="Main">
           <ul className="sidebar__nav">
             {PAGES.map((p) => (
@@ -69,35 +94,12 @@ export default function App() {
           </button>
         </nav>
 
-        <div className="app__column">
-          <header className="topbar glass">
-            <h1 className="topbar__title">{page.title}</h1>
-            {page.filters && (
-              <button
-                className="btn"
-                type="button"
-                aria-haspopup="dialog"
-                aria-expanded={filtersOpen}
-                onClick={() => setFiltersOpen(true)}
-              >
-                <Icon name="filter" size={18} />
-                Filters
-                {activeFilters > 0 && (
-                  <span className="badge" aria-label={`${activeFilters} active`}>
-                    {activeFilters}
-                  </span>
-                )}
-              </button>
-            )}
-          </header>
-
-          <main id="main" className="app__main" tabIndex={-1}>
-            {pageId === "dashboard" && <Dashboard filters={filters} />}
-            {pageId === "tables" && <DataTables />}
-            {pageId === "audience" && <Audience filters={filters} />}
-            {pageId === "plan" && <Plan />}
-          </main>
-        </div>
+        <main id="main" className="app__main" tabIndex={-1}>
+          {pageId === "dashboard" && <Dashboard filters={filters} />}
+          {pageId === "tables" && <DataTables />}
+          {pageId === "audience" && <Audience filters={filters} />}
+          {pageId === "plan" && <Plan />}
+        </main>
       </div>
 
       <FiltersPanel open={filtersOpen} value={filters} onApply={setFilters} onClose={() => setFiltersOpen(false)} />

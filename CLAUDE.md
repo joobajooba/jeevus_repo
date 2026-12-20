@@ -13,7 +13,7 @@ all values come from `src/styles/tokens.css`. No page scrolling: widgets are siz
 
 - `src/App.tsx`: app shell, sidebar and hash routing
 - `src/pages/`: `Dashboard`, `DataTables`, `Audience` (users), `Plan` (mind map)
-- `src/components/`: React components (`Icon`, `FiltersPanel`, `DataTable`, `MindMap`)
+- `src/components/`: React components (`Icon`, `Sheet`, `FiltersPanel`, `DataTable`, `MindMap`)
 - `src/components/charts/`: `BarChart`, `GeoMap`, `Sparkline` (plain SVG)
 - `src/data/`: seeded sample data (`sample`, `users`, `purchases` built from users) and `format.ts` (numbers, dd/mm/yyyy dates, YYWW weeks)
 - `src/hooks/`: small hooks (`useSize`)

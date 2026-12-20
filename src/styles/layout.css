@@ -31,7 +31,11 @@
 
 .app__shell {
   display: grid;
+  grid-template-areas:
+    "head head"
+    "side main";
   grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
   gap: var(--pad);
   height: 100%;
   padding: max(var(--pad), env(safe-area-inset-top)) max(var(--pad), env(safe-area-inset-right))
@@ -40,6 +44,7 @@
 
 /* ── Sidebar ─────────────────────────────────────────────────────── */
 .sidebar {
+  grid-area: side;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -61,20 +66,20 @@
 }
 
 /* ── Main column ─────────────────────────────────────────────────── */
-.app__column {
-  display: flex;
-  flex-direction: column;
-  gap: var(--pad);
-  min-width: 0;
-  min-height: 0;
-}
-
+/* Title bar: full width across the top, same height on every page. */
 .topbar {
+  grid-area: head;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-3) var(--pad);
+  height: var(--header-h);
+  padding: 0 var(--pad);
+}
+
+.topbar__actions {
+  display: flex;
+  gap: var(--space-2);
 }
 
 .topbar__title {
@@ -83,7 +88,8 @@
 }
 
 .app__main {
-  flex: 1;
+  grid-area: main;
+  min-width: 0;
   min-height: 0;
   overflow: hidden; /* the page never scrolls; tables scroll inside their panel */
   outline: none;
@@ -109,12 +115,6 @@
   grid-column: 1 / -1;
 }
 
-/* Plan: mind map (72%) + notes (28%). */
-.page--plan {
-  grid-template-columns: calc(72% - var(--pad) / 2) calc(28% - var(--pad) / 2);
-  gap: var(--pad);
-}
-
 /* Phones: there isn't room for everything at once, so the main area scrolls
    and widgets take fixed heights instead. */
 @media (max-width: 720px) {
@@ -132,19 +132,16 @@
     grid-template-rows: 100%;
   }
 
-  .page--plan {
-    grid-template-columns: 100%;
-    grid-template-rows: 70vh auto;
-    height: auto;
-  }
-
   .app__shell {
+    grid-template-areas:
+      "head"
+      "main"
+      "side";
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-rows: var(--header-h) minmax(0, 1fr) auto;
   }
 
   .sidebar {
-    grid-row: 2;
     flex-direction: row;
     justify-content: space-around;
     padding: var(--space-2);

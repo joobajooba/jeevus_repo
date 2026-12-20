@@ -1,5 +1,5 @@
 import DataTable, { type Column } from "@/components/DataTable";
-import { formatCurrency, formatIsoWeek, formatNumber, formatShortDate } from "@/data/format";
+import { formatCurrency, formatIsoWeek, formatShortDate } from "@/data/format";
 import { PURCHASES, type Purchase } from "@/data/purchases";
 
 const COLUMNS: Column<Purchase>[] = [
@@ -37,13 +37,7 @@ const COLUMNS: Column<Purchase>[] = [
 export default function DataTables() {
   return (
     <div className="page">
-      <section className="glass card" aria-labelledby="purchases-title">
-        <div className="card__header">
-          <h2 id="purchases-title" className="card__title">
-            All Purchases
-          </h2>
-          <span className="hint">{formatNumber(PURCHASES.length)} most recent purchases · sample data</span>
-        </div>
+      <section className="glass card" aria-label="All Purchases">
         <DataTable caption="All purchases, most recent first" columns={COLUMNS} rows={PURCHASES} />
       </section>
     </div>

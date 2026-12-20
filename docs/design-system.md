@@ -79,8 +79,11 @@ hex, radii or shadows. Need a new value? Add a token first.
 
 ## Layout
 
-- Shell: glass sidebar (icon nav) + column of glass topbar and a scrolling `main`.
+- Shell: a glass title bar across the **full width** at the top (`--header-h`, 64px,
+  the same height on every page), with the sidebar and the page below it.
   Below 720 px the sidebar becomes a bottom bar.
+- Page actions (Filters, plan notes) go on the right of the title bar. Extra text
+  (notes, help) opens in a side window (`Sheet`) from a title-bar button, not in the page.
 - Sidebar order: Analytical Dashboard (chart icon, `#/dashboard`), Product Sales
   (table icon, `#/tables`), Users (people icon, `#/audience`), Settings at the bottom
   (disabled until built). Product Plan (network icon, `#/plan`) shows the mind map. The URL hash picks the page, so links, back and refresh work.
@@ -89,7 +92,9 @@ hex, radii or shadows. Need a new value? Add a token first.
 - Pages live in `src/pages/`. Each is a `.page` grid filling the main area.
 - Analytical Dashboard: `.stats` strip of 4 metrics with sparklines on top, then
   sessions-per-week bar chart with the geo map beside it.
-- Data Tables and Users: one card with a `DataTable` filling it.
+- Product Sales and Users: one card with a `DataTable` filling it, no card title or subtitle.
+- Product Plan: the mind map fills the page; "Limitations for legal reasons" and
+  "Open Questions" are title-bar buttons that open side windows.
 - The Filters button shows only on pages it affects (Dashboard, Users).
 
 ## Components
@@ -100,12 +105,12 @@ hex, radii or shadows. Need a new value? Add a token first.
 | `.stats` > `.stat` (`__label`, `__value`, `__delta`) + `Sparkline` | Metric strip with dividers |
 | `.btn` (`--primary`, `--icon`), `.badge` | Buttons |
 | `.segmented`, `.check`, `.fieldset` | Filter controls |
-| `.sheet` on `<dialog>` | Side panels (`FiltersPanel.tsx`): focus trap, Esc and backdrop click close it |
+| `Sheet` (`.sheet` on `<dialog>`) | Side windows (Filters, plan notes): focus trap, Esc and backdrop click close it |
 | `.nav-item` | Sidebar links; active one has `aria-current="page"` |
 | `.tooltip` | Chart hover readout |
 | `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header. Titles and cells left-aligned; number columns (prices, ages; `numeric: true`) right-aligned, title included. Dates, weeks and codes count as text. All table text is `--text-1` (black); column titles and card titles are bold (700) |
 | `.tier--none/basic/premium` | Membership tier labels |
-| `MindMap` + `.mm*` | Collapsible tree; starts on main branches only. Each branch takes `--cat-1…11`, its sub-branches inherit it |
+| `MindMap` + `.mm*` | SVG mind map: subject in the centre, main branches split left and right, curved links. Starts on main branches only; click to open/close. Each branch takes `--cat-1…11`, its sub-branches inherit it. Shrinks to fit (down to 60%), then scrolls |
 | `BarChart`, `GeoMap`, `Sparkline` | `src/components/charts/` (plain SVG, `d3-geo` for the map) |
 
 ## Charts
