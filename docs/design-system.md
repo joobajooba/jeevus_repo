@@ -70,6 +70,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 | --- | --- |
 | Background | `--bg-cream`, `--bg-peach`, `--bg-mauve`, `--bg-sky` |
 | Accent / status | `--accent`, `--accent-hover`, `--accent-soft`, `--on-accent`, `--positive`, `--negative` |
+| Categories | `--cat-1…11` (mind map branches; always beside a text label) |
 | Data | `--data-1` (single series), `--data-seq-low` → `--data-seq-high` (sequential ramp), `--data-none` |
 | Text | `--text-1` (values, headings), `--text-2` (labels), `--text-3` (hints, axes) |
 | Glass | `--glass-bg(-strong/-subtle/-hover)`, `--glass-border`, `--glass-divider`, `--glass-highlight`, `--glass-blur(-sm)`, `--glass-shadow`, `--scrim` |
@@ -82,7 +83,7 @@ hex, radii or shadows. Need a new value? Add a token first.
   Below 720 px the sidebar becomes a bottom bar.
 - Sidebar order: Analytical Dashboard (chart icon, `#/dashboard`), Data Tables
   (table icon, `#/tables`), Users (people icon, `#/audience`), Settings at the bottom
-  (disabled until built). The URL hash picks the page, so links, back and refresh work.
+  (disabled until built). Product Plan (network icon, `#/plan`) shows the mind map. The URL hash picks the page, so links, back and refresh work.
 - Topbar: page title on the left, `Filters` button on the right (opens the filters sheet,
   shows a badge with the number of active filters).
 - Pages live in `src/pages/`. Each is a `.page` grid filling the main area.
@@ -104,6 +105,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 | `.tooltip` | Chart hover readout |
 | `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header, numbers right-aligned |
 | `.tier--none/basic/premium` | Membership tier labels |
+| `MindMap` + `.mm*` | Collapsible tree; starts on main branches only. Each branch takes `--cat-1…11`, its sub-branches inherit it |
 | `BarChart`, `GeoMap`, `Sparkline` | `src/components/charts/` (plain SVG, `d3-geo` for the map) |
 
 ## Charts

@@ -109,6 +109,12 @@
   grid-column: 1 / -1;
 }
 
+/* Plan: mind map (72%) + notes (28%). */
+.page--plan {
+  grid-template-columns: calc(72% - var(--pad) / 2) calc(28% - var(--pad) / 2);
+  gap: var(--pad);
+}
+
 /* Phones: there isn't room for everything at once, so the main area scrolls
    and widgets take fixed heights instead. */
 @media (max-width: 720px) {
@@ -124,6 +130,12 @@
 
   .page:not(.page--dashboard) {
     grid-template-rows: 100%;
+  }
+
+  .page--plan {
+    grid-template-columns: 100%;
+    grid-template-rows: 70vh auto;
+    height: auto;
   }
 
   .app__shell {

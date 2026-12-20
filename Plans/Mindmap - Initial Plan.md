@@ -2,7 +2,7 @@
 
 A first map of the product plan for **Jeevus**: a demand-intelligence and resale assistant that spots high-demand products early, helps users buy them within each retailer's rules, and handles listing, receipts and VAT afterwards.
 
-> **Scope note:** queue-skipping bots, beating anti-bot protections, and creating multiple accounts/emails to get around per-customer limits are deliberately **out of scope**. They break retailer terms, and in the UK using bots to beat ticket purchase limits is a criminal offence (Digital Economy Act 2017). The Buying branch uses compliant alternatives instead.
+> **Limitations for legal reasons:** Jeevus will not use queue-skipping bots, beat anti-bot protections, or create multiple accounts/emails to get around per-customer limits. These break retailer terms, and in the UK using bots to beat ticket purchase limits is a criminal offence (Digital Economy Act 2017). The Buying branch uses compliant alternatives instead.
 
 ```mermaid
 mindmap
@@ -44,7 +44,7 @@ mindmap
         Within each site's rules and queues
         User confirms each purchase
       Budget rules per product
-      Compliance
+      Limitations for legal reasons
         Excluded: queue bypass, anti-bot evasion, multi-account limit beating
         UK ticket bot offence noted
     Wallet

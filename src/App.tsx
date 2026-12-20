@@ -4,15 +4,17 @@ import FiltersPanel from "@/components/FiltersPanel";
 import Dashboard from "@/pages/Dashboard";
 import DataTables from "@/pages/DataTables";
 import Audience from "@/pages/Audience";
+import Plan from "@/pages/Plan";
 import { DEFAULT_FILTERS, REGIONS, type Filters } from "@/data/sample";
 
-type PageId = "dashboard" | "tables" | "audience";
+type PageId = "dashboard" | "tables" | "audience" | "plan";
 
 /** Sidebar pages. The URL hash (#/tables) picks the page, so links, back and refresh work. */
 const PAGES: { id: PageId; title: string; icon: IconName; filters: boolean }[] = [
   { id: "dashboard", title: "Analytical Dashboard", icon: "chart", filters: true },
   { id: "tables", title: "Data Tables", icon: "table", filters: false },
   { id: "audience", title: "Users", icon: "users", filters: true },
+  { id: "plan", title: "Product Plan", icon: "mindmap", filters: false },
 ];
 
 const pageFromHash = (): PageId => {
@@ -93,6 +95,7 @@ export default function App() {
             {pageId === "dashboard" && <Dashboard filters={filters} />}
             {pageId === "tables" && <DataTables />}
             {pageId === "audience" && <Audience filters={filters} />}
+            {pageId === "plan" && <Plan />}
           </main>
         </div>
       </div>

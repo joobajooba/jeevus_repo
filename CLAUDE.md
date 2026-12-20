@@ -12,13 +12,14 @@ all values come from `src/styles/tokens.css`. No page scrolling: widgets are siz
 ## Map
 
 - `src/App.tsx`: app shell, sidebar and hash routing
-- `src/pages/`: `Dashboard`, `DataTables`, `Audience` (users)
-- `src/components/`: React components (`Icon`, `FiltersPanel`, `DataTable`)
+- `src/pages/`: `Dashboard`, `DataTables`, `Audience` (users), `Plan` (mind map)
+- `src/components/`: React components (`Icon`, `FiltersPanel`, `DataTable`, `MindMap`)
 - `src/components/charts/`: `BarChart`, `GeoMap`, `Sparkline` (plain SVG)
 - `src/data/`: seeded sample data (`sample`, `traffic`, `users`) and `format.ts` (numbers, dd/mm/yyyy dates, YYWW weeks)
 - `src/hooks/`: small hooks (`useSize`)
 - `src/styles/`: `tokens.css` (variables) → `base.css` (reset) → `glass.css` (components) → `layout.css` (shell, grid)
 - `docs/`: design system and other docs
+- `Plans/`: product plans. The Plan page reads `Plans/Mindmap - Initial Plan.md` directly (`src/data/plan.ts`), so edit the Markdown to change the page.
 
 ## Commands
 
