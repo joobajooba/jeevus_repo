@@ -11,3 +11,12 @@ The Claude Code plugins our team uses, and why.
 | **Claude-Mem** | Persistent memory that captures and compresses what happens in each session. | Claude remembers past decisions and context between sessions, so we spend less time re-explaining. |
 | **Code Review** | Anthropic's official plugin that reviews a diff or pull request for bugs. | Catches correctness issues before merge and gives every PR a consistent first review. |
 | **Superpowers** | A skills library and workflow by obra that guides Claude through brainstorming, planning, TDD and debugging. | Claude plans before coding and follows proven practices, so work is more structured and reliable. Enabled for this repo in `.claude/settings.json`. |
+
+## Other Tools
+
+Open-source agent tools we use alongside Claude Code.
+
+| Tool | What it is | How it helps |
+| --- | --- | --- |
+| **[Strix](https://github.com/usestrix/strix)** | Autonomous AI pentesting agents that run the app, find vulnerabilities and prove them with working exploits. | Catches real security issues early, with fix guidance. Only point it at apps we own. |
+| **[Agent Reach](https://github.com/Panniantong/Agent-Reach)** | A CLI that gives agents web access to X, Reddit, YouTube, GitHub and other sites. | Lets Claude search and read sites it can't reach on its own. This is a starting point only: larger-scale scraping will need a more robust solution. |
