@@ -4,7 +4,10 @@ A data and analytics frontend with a light glass design over a pastel gradient.
 
 ## Run it locally
 
-You need [Node.js](https://nodejs.org) 20 or newer.
+You need [Node.js](https://nodejs.org) 20 or newer (the LTS installer is fine) and
+[Git](https://git-scm.com). Check with `node -v`.
+
+**First time** (Mac Terminal, Windows Command Prompt or PowerShell, same commands):
 
 ```sh
 git clone https://github.com/joobajooba/jeevus_repo.git
@@ -13,14 +16,24 @@ npm install
 npm run dev
 ```
 
-The site opens at http://localhost:5173. Edits reload instantly. Stop it with `Ctrl+C`.
+**After that**, to get the latest version and start the site:
+
+```sh
+cd jeevus_repo
+git checkout main
+git pull
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 in your browser. Edits reload instantly. Stop the site with `Ctrl+C`.
 
 ## Project layout
 
 | Path | What's there |
 | --- | --- |
-| `src/App.tsx` | App shell, sidebar and page switching |
-| `src/pages/` | Dashboard, Data Tables and Users pages |
+| `src/App.tsx` | Navbar and page switching |
+| `src/pages/` | Home, Options, Product Plan, Packages and the Admin Analytics pages |
 | `src/components/` | React components (charts in `charts/`) |
 | `src/data/` | Sample data (replace with real data later) |
 | `src/styles/` | Design tokens, glass components and layout CSS |
