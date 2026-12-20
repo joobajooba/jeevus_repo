@@ -60,7 +60,8 @@
 
 .card__title {
   font-size: var(--text-md);
-  font-weight: 600;
+  font-weight: 700;
+  color: var(--text-1);
 }
 
 .hint {
@@ -96,8 +97,8 @@
 
 .stat__label {
   font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text-2);
+  font-weight: 700;
+  color: var(--text-1);
   white-space: normal; /* long headers wrap so wide tables fit */
   vertical-align: bottom;
 }
@@ -466,6 +467,12 @@
   border-collapse: separate;
   border-spacing: 0;
   font-size: var(--text-sm);
+  color: var(--text-1);
+}
+
+/* Table text is all full black, N/A included. */
+.table .tier--none {
+  color: var(--text-1);
 }
 
 .table th,
@@ -490,16 +497,14 @@
   background: var(--glass-bg-hover);
 }
 
-/* Alignment: headers centred, cells left, numbers (prices, ages) right. */
-.table th {
-  text-align: center;
-}
-
+/* Alignment: titles and cells left; number columns (prices, ages) right,
+   title included, so each title lines up with its values. */
+.table th,
 .table td {
   text-align: left;
 }
 
-.table td.num {
+.table .num {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }

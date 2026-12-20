@@ -12,7 +12,7 @@ type PageId = "dashboard" | "tables" | "audience" | "plan";
 /** Sidebar pages. The URL hash (#/tables) picks the page, so links, back and refresh work. */
 const PAGES: { id: PageId; title: string; icon: IconName; filters: boolean }[] = [
   { id: "dashboard", title: "Analytical Dashboard", icon: "chart", filters: true },
-  { id: "tables", title: "Data Tables", icon: "table", filters: false },
+  { id: "tables", title: "Product Sales", icon: "table", filters: false },
   { id: "audience", title: "Users", icon: "users", filters: true },
   { id: "plan", title: "Product Plan", icon: "mindmap", filters: false },
 ];

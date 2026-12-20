@@ -28,7 +28,7 @@ export default function DataTable<T extends { id: number }>({
         <thead>
           <tr>
             {columns.map((c) => (
-              <th key={c.key} scope="col">
+              <th key={c.key} scope="col" className={c.numeric ? "num" : undefined}>
                 {c.header}
               </th>
             ))}

@@ -81,7 +81,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 
 - Shell: glass sidebar (icon nav) + column of glass topbar and a scrolling `main`.
   Below 720 px the sidebar becomes a bottom bar.
-- Sidebar order: Analytical Dashboard (chart icon, `#/dashboard`), Data Tables
+- Sidebar order: Analytical Dashboard (chart icon, `#/dashboard`), Product Sales
   (table icon, `#/tables`), Users (people icon, `#/audience`), Settings at the bottom
   (disabled until built). Product Plan (network icon, `#/plan`) shows the mind map. The URL hash picks the page, so links, back and refresh work.
 - Topbar: page title on the left, `Filters` button on the right (opens the filters sheet,
@@ -103,7 +103,7 @@ hex, radii or shadows. Need a new value? Add a token first.
 | `.sheet` on `<dialog>` | Side panels (`FiltersPanel.tsx`): focus trap, Esc and backdrop click close it |
 | `.nav-item` | Sidebar links; active one has `aria-current="page"` |
 | `.tooltip` | Chart hover readout |
-| `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header. Column titles centred, cells left-aligned, numeric values (prices, ages; `numeric: true`) right-aligned. Dates, weeks and codes count as text |
+| `DataTable` + `.table-wrap`, `.table`, `.num` | Tables: pinned header. Titles and cells left-aligned; number columns (prices, ages; `numeric: true`) right-aligned, title included. Dates, weeks and codes count as text. All table text is `--text-1` (black); column titles and card titles are bold (700) |
 | `.tier--none/basic/premium` | Membership tier labels |
 | `MindMap` + `.mm*` | Collapsible tree; starts on main branches only. Each branch takes `--cat-1…11`, its sub-branches inherit it |
 | `BarChart`, `GeoMap`, `Sparkline` | `src/components/charts/` (plain SVG, `d3-geo` for the map) |

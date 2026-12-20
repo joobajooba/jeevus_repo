@@ -39,11 +39,11 @@ export default function DataTables() {
       <section className="glass card" aria-labelledby="purchases-title">
         <div className="card__header">
           <h2 id="purchases-title" className="card__title">
-            Tier Purchases
+            All Purchases
           </h2>
           <span className="hint">{formatNumber(PURCHASES.length)} most recent purchases · sample data</span>
         </div>
-        <DataTable caption="Tier purchases, most recent first" columns={COLUMNS} rows={PURCHASES} />
+        <DataTable caption="All purchases, most recent first" columns={COLUMNS} rows={PURCHASES} />
       </section>
     </div>
   );
