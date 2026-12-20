@@ -1,5 +1,31 @@
 # jeevus_repo
 
+A data and analytics frontend with a dark glass design over a live fluid background.
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 20 or newer.
+
+```sh
+git clone https://github.com/joobajooba/jeevus_repo.git
+cd jeevus_repo
+npm install
+npm run dev
+```
+
+The site opens at http://localhost:5173. Edits reload instantly. Stop it with `Ctrl+C`.
+
+## Project layout
+
+| Path | What's there |
+| --- | --- |
+| `src/App.tsx` | App shell and the overview page |
+| `src/components/` | React components |
+| `src/lib/fluid/` | Fluid background engine (third-party, do not edit) |
+| `src/styles/` | Design tokens, glass components and layout CSS |
+| `docs/design-system.md` | The design rules: read before building UI |
+| `CLAUDE.md` | Notes Claude reads at the start of every session |
+
 ## Claude Tools
 
 The Claude Code plugins, MCP servers and agent tools our team uses, and why.

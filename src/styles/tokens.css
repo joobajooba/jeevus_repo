@@ -1,0 +1,78 @@
+/*
+ * Design tokens: the single source of truth for colour, glass, space, type
+ * and motion. Components use these variables, never raw values.
+ * Rules and reasoning: docs/design-system.md
+ */
+:root {
+  /* Brand: the "Ink" background palette */
+  --ink-950: #0b1030;
+  --ink-900: #14215c;
+  --ink-700: #2f3f8f;
+  --ink-400: #7d8bd1;
+  --paper: #f3efe6;
+
+  /* Accent: one warm colour for primary actions and highlights */
+  --accent: #f0a23b;
+  --accent-strong: #ffb85c;
+  --accent-ink: #1a1206; /* text on accent */
+
+  /* Status */
+  --positive: #5fd39a;
+  --negative: #ff7a6b;
+  --warning: #ffcf5c;
+
+  /* Text on glass (always light: glass is always dark) */
+  --text-1: #f7f5ef;                    /* headings, values */
+  --text-2: rgb(247 245 239 / 0.78);    /* body, labels */
+  --text-3: rgb(247 245 239 / 0.6);     /* hints, axis labels */
+
+  /* Glass surfaces */
+  --glass-tint: 11 16 48;               /* --ink-950 as rgb channels */
+  --glass-bg: rgb(var(--glass-tint) / 0.58);
+  --glass-bg-strong: rgb(var(--glass-tint) / 0.72);
+  --glass-bg-subtle: rgb(255 255 255 / 0.06);
+  --glass-bg-hover: rgb(255 255 255 / 0.1);
+  --glass-border: rgb(255 255 255 / 0.16);
+  --glass-border-strong: rgb(255 255 255 / 0.28);
+  --glass-highlight: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  --glass-blur: blur(22px) saturate(160%);
+  --glass-blur-sm: blur(12px) saturate(140%);
+  --glass-shadow: 0 12px 40px -12px rgb(11 16 48 / 0.55);
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* Space (4px scale) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Type */
+  --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-2xl: 2.5rem;
+
+  /* Layout */
+  --sidebar-w: 76px;
+  --topbar-h: 64px;
+  --gutter: var(--space-5);
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+
+  /* Focus */
+  --focus-ring: 0 0 0 2px var(--ink-950), 0 0 0 4px var(--accent);
+}
