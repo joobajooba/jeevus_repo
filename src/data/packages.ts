@@ -39,17 +39,17 @@ const BASE: HoloSettings = {
   glow: 0.8,
 };
 
-/** Basic: plain silver, no rainbow and little sparkle, so it reads as the common card. */
-const SILVER: HoloSettings = {
+/** Basic: a soft pale gold, no rainbow and little sparkle, so it reads as the common card. */
+const PALE_GOLD: HoloSettings = {
   ...BASE,
   foil: "chrome",
   chroma: 0,
   foilGain: 0.55,
   sparkle: 0.15,
   artFoil: 0.35,
-  foilTint: "#e6ebf0",
+  foilTint: "#f5c97a",
   bloom: 0.4,
-  glowColor: "#c9d2db",
+  glowColor: "#e0c98f",
   glow: 0,
 };
 
@@ -67,7 +67,7 @@ export const PACKAGES: {
 }[] = [
   {
     id: "basic",
-    settings: SILVER,
+    settings: PALE_GOLD,
     text: { eyebrow: "Jeevus", title: "Basic Package", subtitle: "Monthly subscription", number: "" },
     price: "£50.00",
     per: "per month",
