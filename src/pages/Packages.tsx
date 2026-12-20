@@ -39,6 +39,20 @@ const BASE: HoloSettings = {
   glow: 0.8,
 };
 
+/** Basic: plain silver, no rainbow and little sparkle, so it reads as the common card. */
+const SILVER: HoloSettings = {
+  ...BASE,
+  foil: "chrome",
+  chroma: 0,
+  foilGain: 0.55,
+  sparkle: 0.15,
+  artFoil: 0.35,
+  foilTint: "#e6ebf0",
+  bloom: 0.4,
+  glowColor: "#c9d2db",
+  glow: 0,
+};
+
 const EXTRAS = ["Option 6", "Option 7", "Option 8"];
 
 const PACKAGES: {
@@ -49,7 +63,7 @@ const PACKAGES: {
   features: PackageFeature[];
 }[] = [
   {
-    settings: BASE,
+    settings: SILVER,
     text: { eyebrow: "Jeevus", title: "Basic Package", subtitle: "Monthly subscription", number: "" },
     price: "£50.00",
     per: "per month",
@@ -63,8 +77,8 @@ const PACKAGES: {
     ],
   },
   {
-    // Premium: the same card in gold leaf with a warm gold glow.
-    settings: { ...BASE, foil: "gold", glowColor: "#ffc24a" },
+    // Premium: the full rainbow foil, with a warm gold glow.
+    settings: { ...BASE, glowColor: "#ffc24a", glow: 0 },
     text: { eyebrow: "Jeevus", title: "Premium Package", subtitle: "Monthly subscription", number: "" },
     price: "£120.00",
     per: "per month",

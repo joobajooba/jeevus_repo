@@ -4,6 +4,7 @@ import { composeCard, prepareFonts, type CardSheets, type SheetSide } from "@/li
 import { shapeOf, type HoloSettings, type HoloText } from "@/data/holo-card-presets";
 import { drawPackageBack, type PackageFeature } from "@/lib/package-card/back";
 import { printPrice } from "@/lib/package-card/front";
+import { dropStage } from "@/lib/package-card/transparent";
 
 /** compose.ts reuses its canvases between calls; two cards on a page need their own copies. */
 const copy = (c: HTMLCanvasElement) => {
@@ -73,6 +74,7 @@ export default function PackageCard({
         }),
       };
       card.setSheets(sheets, { settings, fade: 0 });
+      dropStage(card);
     })().catch((error: unknown) => console.error("Package card:", error));
     return () => {
       cancelled = true;
