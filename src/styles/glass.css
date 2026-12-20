@@ -478,7 +478,6 @@
 .table th,
 .table td {
   padding: var(--space-2);
-  white-space: nowrap;
   border-bottom: 1px solid var(--glass-divider);
 }
 
@@ -486,7 +485,7 @@
   position: sticky;
   top: 0;
   z-index: 1;
-  background: var(--glass-bg-strong);
+  background: var(--glass-bg-solid);
   -webkit-backdrop-filter: var(--glass-blur-sm);
   backdrop-filter: var(--glass-blur-sm);
   font-weight: 600;
@@ -730,6 +729,7 @@ button.mm__node--d0:hover {
 
 /* Codes and IDs (invoice numbers, discount codes) */
 .mono {
+  white-space: nowrap;
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.95em;
 }

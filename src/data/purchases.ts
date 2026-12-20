@@ -18,19 +18,26 @@ export interface Purchase {
   firstName: string;
   lastName: string;
   tier: PaidTier;
+  /** Price paid: the tier price minus any discount, in pounds. */
   price: number;
   type: TransactionType;
   /** Billing period covered: [start, end] inclusive. */
   period: [Date, Date];
-  /** Card brand and last 4 digits only, never the full number. */
-  paymentMethod: string;
+  /** Card brand. */
+  paymentType: Card;
+  /** Masked card number: last 4 digits only, never the full number. */
+  paymentDetails: string;
   /** Single word, no spaces, or null when no code was used. */
-  discountCode: string | null;
+  discountCode: DiscountCode | null;
 }
 
 const CARDS = ["Visa", "Mastercard", "Amex"] as const;
-const WELCOME_CODES = ["WELCOME10", "FIRSTMONTH20", "JEEVUSLAUNCH"];
-const RENEWAL_CODES = ["LOYAL15", "BLACKFRIDAY25", "SPRINGSAVE10"];
+type Card = (typeof CARDS)[number];
+
+/** The three discount codes and their price reduction. */
+export const DISCOUNTS = { SAVE5: 0.05, SAVE10: 0.1, SAVE15: 0.15 } as const;
+export type DiscountCode = keyof typeof DISCOUNTS;
+const CODES = Object.keys(DISCOUNTS) as DiscountCode[];
 
 export const PURCHASES: Purchase[] = (() => {
   const r = rng(314);
@@ -40,7 +47,7 @@ export const PURCHASES: Purchase[] = (() => {
     if (u.tier === "N/A" || !u.memberSince) continue;
     const tier = u.tier;
     const card = CARDS[Math.floor(r() * CARDS.length)];
-    const paymentMethod = `${card} •••• ${String(Math.floor(r() * 10000)).padStart(4, "0")}`;
+    const paymentDetails = `•••• ${String(Math.floor(r() * 10000)).padStart(4, "0")}`;
     // One payment per month on the sign-up day, up to today.
     for (let m = 0; ; m++) {
       const start = new Date(u.memberSince.getFullYear(), u.memberSince.getMonth() + m, u.memberSince.getDate());
@@ -48,22 +55,19 @@ export const PURCHASES: Purchase[] = (() => {
       const end = new Date(start.getFullYear(), start.getMonth() + 1, start.getDate() - 1);
       const isNew = m === 0;
       const codeRoll = r();
-      const discountCode = isNew
-        ? codeRoll < 0.4
-          ? WELCOME_CODES[Math.floor(r() * WELCOME_CODES.length)]
-          : null
-        : codeRoll < 0.08
-          ? RENEWAL_CODES[Math.floor(r() * RENEWAL_CODES.length)]
-          : null;
+      const discountCode = codeRoll < (isNew ? 0.4 : 0.08) ? CODES[Math.floor(r() * CODES.length)] : null;
+      const list = TIER_PRICE[tier];
+      const price = discountCode ? Math.round(list * (1 - DISCOUNTS[discountCode]) * 100) / 100 : list;
       all.push({
         date: start,
         firstName: u.firstName,
         lastName: u.lastName,
         tier,
-        price: TIER_PRICE[tier],
+        price,
         type: isNew ? "New Subscription" : "Renewal",
         period: [start, end],
-        paymentMethod,
+        paymentType: card,
+        paymentDetails,
         discountCode,
       });
     }

@@ -24,7 +24,8 @@ const COLUMNS: Column<Purchase>[] = [
       </span>
     ),
   },
-  { key: "method", header: "Payment Method", render: (p) => p.paymentMethod },
+  { key: "paytype", header: "Payment Type", render: (p) => p.paymentType },
+  { key: "paydetails", header: "Payment Details", render: (p) => <span className="mono">{p.paymentDetails}</span> },
   {
     key: "discount",
     header: "Discount Code",
