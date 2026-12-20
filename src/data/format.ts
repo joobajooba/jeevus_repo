@@ -7,6 +7,8 @@ const shortDate = new Intl.DateTimeFormat("en-GB", { day: "2-digit", month: "2-d
 
 export const formatNumber = (v: number) => num.format(v);
 export const formatPercent = (v: number) => pct.format(v);
+const gbp = new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 });
+export const formatCurrency = (v: number) => gbp.format(v);
 export const formatCompact = (v: number) => compact.format(v);
 
 /** Short date (dd/mm/yyyy), or "N/A" when there is no date. */
