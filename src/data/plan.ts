@@ -1,8 +1,11 @@
 /*
  * Reads the product plan straight from Plans/Mindmap - Initial Plan.md, so the
  * Plan page always matches the file. Edit the Markdown, not this.
+ * Roadmap.md and Process Maps.md feed the other two diagrams.
  */
 import source from "../../Plans/Mindmap - Initial Plan.md?raw";
+import roadmapSource from "../../Plans/Roadmap.md?raw";
+import processSource from "../../Plans/Process Maps.md?raw";
 
 export interface MindNode {
   id: string;
@@ -51,3 +54,25 @@ export const PLAN = {
   notes: parseNotes(source),
   questions: parseQuestions(source),
 };
+
+/** "## Title | Status" sections with "- item" (Roadmap) or "1. step" (Process Maps) lines. */
+function parseSections(md: string, item: RegExp) {
+  return md
+    .split(/^## /m)
+    .slice(1)
+    .map((block) => {
+      const [head, ...rest] = block.split("\n");
+      const [title, status = ""] = head.split("|").map((t) => t.trim());
+      const items = rest.flatMap((l) => l.match(item)?.[1] ?? []);
+      return { title, status, items };
+    });
+}
+
+export interface PlanSection {
+  title: string;
+  status: string;
+  items: string[];
+}
+
+export const ROADMAP: PlanSection[] = parseSections(roadmapSource, /^- (.+)$/);
+export const PROCESSES: PlanSection[] = parseSections(processSource, /^\d+\. (.+)$/);

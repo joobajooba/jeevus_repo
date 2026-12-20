@@ -4,7 +4,7 @@ import Admin, { ADMIN_PAGES, type AdminPageId } from "@/pages/Admin";
 import Home from "@/pages/Home";
 import Options, { OPTIONS } from "@/pages/Options";
 import Placeholder from "@/pages/Placeholder";
-import Plan from "@/pages/Plan";
+import Plan, { PLAN_VIEWS, type PlanView } from "@/pages/Plan";
 import Packages from "@/pages/Packages";
 import Accounts from "@/pages/Accounts";
 import Checkout from "@/pages/Checkout";
@@ -15,7 +15,7 @@ import type { PackageId } from "@/data/packages";
  * Routes live in the URL hash, so links, back/forward and refresh work:
  *   #/            Home (the default)
  *   #/options     Options tiles
- *   #/plan        Product Plan (high-level mind map)
+ *   #/plan/<mindmap|roadmap|process>  Product Plan diagrams
  *   #/packages    Packages (holo cards; a click opens checkout)
  *   #/checkout/<basic|premium>  Checkout (needs sign-in)
  *   #/accounts    Sign in / account
@@ -25,7 +25,7 @@ import type { PackageId } from "@/data/packages";
 type Route =
   | { kind: "home" }
   | { kind: "options" }
-  | { kind: "plan" }
+  | { kind: "plan"; view: PlanView }
   | { kind: "packages" }
   | { kind: "accounts" }
   | { kind: "checkout"; id: PackageId }
@@ -39,7 +39,10 @@ function parseRoute(): Route {
   const [first = "home", second] = parts;
   if (first === "home") return { kind: "home" };
   if (first === "options") return { kind: "options" };
-  if (first === "plan") return { kind: "plan" };
+  if (first === "plan") {
+    const view = PLAN_VIEWS.find((v) => v.id === second)?.id ?? "mindmap";
+    return { kind: "plan", view };
+  }
   if (first === "packages") return { kind: "packages" };
   if (first === "accounts") return { kind: "accounts" };
   if (first === "checkout") return second === "basic" || second === "premium" ? { kind: "checkout", id: second } : { kind: "packages" };
@@ -109,7 +112,7 @@ export default function App() {
       <div className="app__body">
         {route.kind === "home" && <Home />}
         {route.kind === "options" && <Options />}
-        {route.kind === "plan" && <Plan />}
+        {route.kind === "plan" && <Plan view={route.view} />}
         {route.kind === "packages" && <Packages />}
         {route.kind === "accounts" && <Accounts />}
         {route.kind === "checkout" && <Checkout key={route.id} packageId={route.id} />}

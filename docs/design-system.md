@@ -84,8 +84,7 @@ hex, radii or shadows. Need a new value? Add a token first.
   corners or side borders. On every page: "Jeevus" on the
   left, Home and Options links on the right, then the account square (`.navbar__avatar`).
 - Routes (URL hash): `#/home` blank landing page (the default), `#/options` tiles
-  (`.tiles` > `.tile`, square glass links), `#/plan` Product Plan (the "High-Level
-  Mindmap"), `#/packages` Packages (two holo cards), `#/tool`, `#/product`, `#/contact`, `#/accounts` placeholders, `#/admin/<page>` Admin Analytics.
+  (`.tiles` > `.tile`, square glass links), `#/plan/<mindmap|roadmap|process>` Product Plan, `#/packages` Packages (two holo cards; a click opens `#/checkout/<id>`), `#/accounts` sign in, `#/tool`, `#/product`, `#/contact`, `#/discord` placeholders, `#/admin/<page>` Admin Analytics.
 - Admin Analytics shell: a glass title bar across the **full width** at the top (`--header-h`, 64px,
   the same height on every page), with the sidebar and the page below it.
   Below 720 px the sidebar becomes a bottom bar.
@@ -97,12 +96,15 @@ hex, radii or shadows. Need a new value? Add a token first.
 - Topbar: page title on the left, `Filters` button on the right (opens the filters sheet,
   shows a badge with the number of active filters).
 - Pages live in `src/pages/`. Each is a `.page` grid filling the main area.
-- Analytical Dashboard: `.stats` strip of 4 metrics with sparklines on top, then
-  sessions-per-week bar chart with the geo map beside it.
+- Analytical Dashboard (all from the Product Sales rows): `.stats` strip of 4 metrics (Total, Basic,
+  Premium sales, Cancellations; count + change vs previous week + sparkline), then the stacked
+  Basic/Premium sales-per-ISO-week bar chart with a dashed target line at 25, and the sales-per-region map beside it.
 - Product Sales and Users: one card with a `DataTable` filling it, no card title or subtitle.
-- Product Plan (`#/plan`, outside Admin Analytics): "High-Level Mindmap" fills the page; "Limitations for legal reasons" and
-  "Open Questions" sit beside Expand All / Collapse with a pastel red fill
-  (`.btn--alert`) and open side windows.
+- Product Plan (`#/plan`, outside Admin Analytics): tabs at the top (`.tabs`, role tablist) switch
+  the diagram below between High-Level Mindmap, Roadmap and Process Maps. Each diagram sits in a
+  `DiagramFrame` with its buttons pinned **inside it at the top left** (`.diagram__tools`; the body
+  leaves `--diagram-tools-h` free): Expand All / Collapse (mind map only), then "Limitations for
+  legal reasons" and "Open Questions" in pastel red (`.btn--alert`), which open side windows.
 - The Filters button shows only on pages it affects (Dashboard, Users).
 
 ## Components
