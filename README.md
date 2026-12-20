@@ -13,6 +13,7 @@ The Claude Code plugins our team uses, and why.
 | **Superpowers** | A skills library and workflow by obra that guides Claude through brainstorming, planning, TDD and debugging. | Claude plans before coding and follows proven practices, so work is more structured and reliable. Enabled for this repo in `.claude/settings.json`. |
 | **Taste Skill** | A frontend design skill by Leonxlnx for building and reviewing websites, landing pages and dashboards. | Pushes Claude away from generic "AI-looking" UI toward polished, original designs. Enabled for this repo in `.claude/settings.json`. |
 | **Web Design Guidelines** | Vercel's skill that reviews UI code against their Web Interface Guidelines. | Flags accessibility, forms, performance and UX issues by file and line. Lives in `.claude/skills/web-design-guidelines`. |
+| **[GetLayers](https://www.getlayers.ai/tools)** | Official GetLayers plugin: connects Claude to the GetLayers MCP and its library of AI design effects (3D particles, kinetic type, shaders, dither, cursors). | Lets Claude build design-led sites, 3D scenes and motion from ready-made effects. Enabled in `.claude/settings.json`; sign in with a GetLayers account on first use. |
 
 ## Other Tools
 
