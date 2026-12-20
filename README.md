@@ -1,1 +1,12 @@
 # jeevus_repo
+
+## Claude Plugins
+
+The Claude Code plugins our team uses, and why.
+
+| Plugin | What it is | How it helps |
+| --- | --- | --- |
+| **Ponytail** | A "lazy senior dev" skill that pushes Claude to write the smallest working solution. | Less code, fewer tokens and lower cost per task, while still adding tests for risky logic. |
+| **Obsidian** | Connects Claude Code to an Obsidian vault of Markdown notes. | Lets Claude read and write our notes, docs and plans, so project knowledge stays in one place. |
+| **Claude-Mem** | Persistent memory that captures and compresses what happens in each session. | Claude remembers past decisions and context between sessions, so we spend less time re-explaining. |
+| **Code Review** | Anthropic's official plugin that reviews a diff or pull request for bugs. | Catches correctness issues before merge and gives every PR a consistent first review. |
