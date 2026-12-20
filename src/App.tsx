@@ -6,13 +6,19 @@ import Options, { OPTIONS } from "@/pages/Options";
 import Placeholder from "@/pages/Placeholder";
 import Plan from "@/pages/Plan";
 import Packages from "@/pages/Packages";
+import Accounts from "@/pages/Accounts";
+import Checkout from "@/pages/Checkout";
+import { useAccount } from "@/data/account";
+import type { PackageId } from "@/data/packages";
 
 /*
  * Routes live in the URL hash, so links, back/forward and refresh work:
  *   #/            Home (the default)
  *   #/options     Options tiles
  *   #/plan        Product Plan (high-level mind map)
- *   #/packages    Packages (holo cards)
+ *   #/packages    Packages (holo cards; a click opens checkout)
+ *   #/checkout/<basic|premium>  Checkout (needs sign-in)
+ *   #/accounts    Sign in / account
  *   #/<option>    Option pages (placeholders for now)
  *   #/admin/<id>  Admin Analytics (dashboard, tables, audience, plan)
  */
@@ -21,6 +27,8 @@ type Route =
   | { kind: "options" }
   | { kind: "plan" }
   | { kind: "packages" }
+  | { kind: "accounts" }
+  | { kind: "checkout"; id: PackageId }
   | { kind: "placeholder"; title: string }
   | { kind: "admin"; page: AdminPageId };
 
@@ -33,6 +41,8 @@ function parseRoute(): Route {
   if (first === "options") return { kind: "options" };
   if (first === "plan") return { kind: "plan" };
   if (first === "packages") return { kind: "packages" };
+  if (first === "accounts") return { kind: "accounts" };
+  if (first === "checkout") return second === "basic" || second === "premium" ? { kind: "checkout", id: second } : { kind: "packages" };
   if (first === "admin") {
     const page = ADMIN_PAGES.find((p) => p.id === second)?.id ?? "dashboard";
     return { kind: "admin", page };
@@ -50,6 +60,7 @@ const NAV = [
 
 export default function App() {
   const [route, setRoute] = useState<Route>(parseRoute);
+  const account = useAccount();
 
   useEffect(() => {
     const onHash = () => setRoute(parseRoute());
@@ -62,6 +73,8 @@ export default function App() {
     if (route.kind === "options") document.title = "Options · Jeevus";
     if (route.kind === "plan") document.title = "Product Plan · Jeevus";
     if (route.kind === "packages") document.title = "Packages · Jeevus";
+    if (route.kind === "accounts") document.title = "Account · Jeevus";
+    if (route.kind === "checkout") document.title = "Checkout · Jeevus";
     if (route.kind === "placeholder") document.title = `${route.title} · Jeevus`;
   }, [route]);
 
@@ -82,9 +95,15 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <button className="navbar__avatar" type="button" aria-label="Account" title="Account">
-          <Icon name="user" size={20} />
-        </button>
+        <a
+          className="navbar__avatar"
+          href="#/accounts"
+          aria-label={account ? `Account: ${account.email}` : "Sign In"}
+          title={account ? account.email : "Sign In"}
+          aria-current={route.kind === "accounts" ? "page" : undefined}
+        >
+          {account ? <span translate="no">{account.name.charAt(0)}</span> : <Icon name="user" size={20} />}
+        </a>
       </header>
 
       <div className="app__body">
@@ -92,6 +111,8 @@ export default function App() {
         {route.kind === "options" && <Options />}
         {route.kind === "plan" && <Plan />}
         {route.kind === "packages" && <Packages />}
+        {route.kind === "accounts" && <Accounts />}
+        {route.kind === "checkout" && <Checkout key={route.id} packageId={route.id} />}
         {route.kind === "placeholder" && <Placeholder title={route.title} />}
         {route.kind === "admin" && <Admin pageId={route.page} />}
       </div>

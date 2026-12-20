@@ -18,16 +18,22 @@ const copySide = (s: SheetSide): SheetSide => ({ albedo: copy(s.albedo), maps: c
 
 /**
  * A holographic package card (WebGL2): tilts toward the cursor, turns over on a
- * horizontal drag or the "Flip Card" button. Front: name and big price.
- * Back: the package contents.
+ * horizontal drag. Front: name and big price. Back: the package contents.
+ * A click (not a drag) opens the package's checkout page.
  */
+/** Pointer travel (px) above which a press counts as a drag, not a click. */
+const CLICK_SLOP = 6;
+
 export default function PackageCard({
+  href,
   settings,
   text,
   price,
   per,
   features,
 }: {
+  /** Where a click on the card goes (its checkout page). */
+  href: string;
   settings: HoloSettings;
   /** Card text; `number` is left empty (the price takes its place). */
   text: HoloText;
@@ -39,6 +45,7 @@ export default function PackageCard({
 }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cardRef = useRef<HoloCard | null>(null);
+  const downAt = useRef<{ x: number; y: number } | null>(null);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -86,19 +93,33 @@ export default function PackageCard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  const open = () => {
+    window.location.hash = href;
+  };
+
   return (
     <figure className="package">
-      <div ref={stageRef} className="package__stage" aria-hidden="true" />
-      <figcaption className="package__caption">
-        <span className="card__title">{text.title}</span>
-        <span className="package__price">
-          {price} {per}
-        </span>
-        <button className="btn" type="button" onClick={() => cardRef.current?.flipOver()}>
-          Flip Card
-        </button>
-      </figcaption>
+      <div
+        ref={stageRef}
+        className="package__stage"
+        role="link"
+        tabIndex={0}
+        aria-label={`Buy ${text.title}, ${price} ${per}`}
+        title={`Buy ${text.title}`}
+        onPointerDown={(e) => (downAt.current = { x: e.clientX, y: e.clientY })}
+        onClick={(e) => {
+          const d = downAt.current;
+          if (d && Math.hypot(e.clientX - d.x, e.clientY - d.y) > CLICK_SLOP) return; // a drag or flip
+          open();
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") open();
+        }}
+      />
       {/* The canvas can't be read by screen readers: the same contents as text. */}
+      <figcaption className="sr-only">
+        {text.title}, {price} {per}
+      </figcaption>
       <ul className="sr-only">
         {features.map((f) => (
           <li key={f.label}>

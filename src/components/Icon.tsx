@@ -16,6 +16,10 @@ const PATHS = {
   arrowUp: "M12 19V5M5 12l7-7 7 7",
   arrowDown: "M12 5v14M19 12l-7 7-7-7",
   close: "M18 6 6 18M6 6l12 12",
+  chevronDown: "M6 9l6 6 6-6",
+  lock: "M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4",
+  card: "M2 6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20M6 15h4",
+  check: "M20 6 9 17l-5-5",
 } as const;
 
 export type IconName = keyof typeof PATHS;
